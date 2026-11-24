@@ -33,11 +33,11 @@ cover:
 
 ## 添加项目
 
-编辑 `src/data/projects.ts`，提供名称、简介、类别、封面与 GitHub URL。独立项目页使用 `website`；原有图标使用 `icon`，始终显示在名称旁，不能与封面混合。
+先在项目仓库和官网查找原图标。在 `src/data/projects.ts` 填写 `name`、`slug`、`description`、`category` 和 `repository`。有独立项目页时填写 `website`；有原图标时保存到 `public/icons/`，并用 `icon` 指向对应路径。找不到原图标时，卡片直接显示项目名和文字。项目卡片无需制作封面。
 
-## 生成封面
+## 生成文章封面
 
-**默认使用几何框线风格**。在要求 AI 为新项目或文章绘制封面时，仓库根目录的 `AGENTS.md` 会指向该默认规范。
+**默认使用几何框线风格**。完整维护规则见 [AGENTS.md](AGENTS.md)。
 
 - 默认提示词：[`design/cover-systems/prompts/geometric-line.md`](design/cover-systems/prompts/geometric-line.md)
 - 纸雕备选提示词：[`design/cover-systems/prompts/paper-relief.md`](design/cover-systems/prompts/paper-relief.md)
@@ -45,7 +45,7 @@ cover:
 - 封面登记：`design/cover-systems/cover-manifest.json`。
 - 历史风格与试样：`design/cover-systems/`，不会打包到正式网站。
 
-所有封面共用亮暗主题；图标只表达身份，封面只表达内容。具体布局与颜色记录在 `DESIGN.md`。
+文章封面在亮暗主题中共用。具体布局与颜色见 [DESIGN.md](DESIGN.md)。
 
 ## 发布
 

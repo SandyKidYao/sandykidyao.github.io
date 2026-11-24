@@ -3,8 +3,9 @@ export interface Project {
   slug: string;
   description: string;
   category: string;
-  cover: string;
-  coverAlt: string;
+  // Legacy cover metadata. Project cards use only the original icon.
+  cover?: string;
+  coverAlt?: string;
   repository: string;
   website?: string;
   icon?: string;

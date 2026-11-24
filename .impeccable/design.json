@@ -455,12 +455,12 @@
   ],
   "narrative": {
     "northStar": "The Illustrated Notebook",
-    "overview": "A clear illustrated notebook for Chinese writing and independent software projects. The user selected a shared light/dark layout with illustrated cards and deliberate system sans typography matching the approved prototype. Content and subject-specific geometry provide the character; the interface stays quiet.\n\nCool near-white and blue emphasis become charcoal and pale green in dark mode. Both themes preserve the same composition and cover artwork. Blog and project sections follow one another vertically, with no personal introduction or personal/professional browsing modes.",
+    "overview": "A clear illustrated notebook for Chinese writing and independent software projects. Article covers use subject-specific geometry. Project cards use original icons when available. Both sections use system sans typography and share their layout across light and dark themes.\n\nCool near-white and blue emphasis become charcoal and pale green in dark mode. Both themes preserve the same composition and cover artwork. Blog and project sections follow one another vertically, with no personal introduction or personal/professional browsing modes.",
     "keyCharacteristics": [
       "Shared layout across light and dark themes.",
       "Subject-specific geometric line covers with exact proportions and symmetry.",
-      "System sans typography and open, flat illustrated cards.",
-      "Original project icons beside names, separate from cover illustrations."
+      "System sans typography and open, flat article cards.",
+      "Project cards use an original icon beside the name when available and text alone otherwise."
     ],
     "rules": [
       {
@@ -471,8 +471,8 @@
     ],
     "dos": [
       "Do keep blog and projects in vertically arranged sections.",
-      "Do default new covers to the geometric line system after reading the article or project README.",
-      "Do preserve original icons beside project names and omit icons when no original exists.",
+      "Do default new article covers to the geometric line system after reading the article.",
+      "Do look for the original project icon and place it beside the name. Use a text-only card for a project without an original icon.",
       "Do use the same cover artwork in both themes.",
       "Do preserve readable article width and horizontally scrollable tables.",
       "Do preserve system/light/dark selection, remembered preference, visible keyboard focus and reduced-motion support."

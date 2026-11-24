@@ -110,15 +110,15 @@ components:
 
 **Creative North Star: "The Illustrated Notebook"**
 
-A clear illustrated notebook for Chinese writing and independent software projects. The user selected a shared light/dark layout with illustrated cards and deliberate system sans typography matching the approved prototype. Content and subject-specific geometry provide the character; the interface stays quiet.
+A clear illustrated notebook for Chinese writing and independent software projects. Article covers use subject-specific geometry. Project cards use original icons when available. Both sections use system sans typography and share their layout across light and dark themes.
 
 Cool near-white and blue emphasis become charcoal and pale green in dark mode. Both themes preserve the same composition and cover artwork. Blog and project sections follow one another vertically, with no personal introduction or personal/professional browsing modes.
 
 **Key Characteristics:**
 - Shared layout across light and dark themes.
 - Subject-specific geometric line covers with exact proportions and symmetry.
-- System sans typography and open, flat illustrated cards.
-- Original project icons beside names, separate from cover illustrations.
+- System sans typography and open, flat article cards.
+- Project cards use an original icon beside the name when available and text alone otherwise.
 
 ## Colors
 
@@ -153,7 +153,7 @@ The hierarchy uses size, weight and spacing rather than an ornamental display fa
 
 - **Display:** frontmatter display role for the homepage. Archive headings use `clamp(2rem, 4vw, 2.8rem)`; article titles use `clamp(1.9rem, 4vw, 2.75rem)` with line-height (1.3).
 - **Headline:** frontmatter headline role for section headings; mobile section headings reduce to (1.35rem).
-- **Title:** frontmatter title role for article cards; project titles use (1.2rem); mobile card titles use (1.15rem).
+- **Title:** frontmatter title role for article cards, with (1.15rem) on mobile. Project titles use (1.25rem).
 - **Body:** frontmatter body role for shared interface text; article prose uses the article role and becomes (1rem) on mobile.
 - **Label:** frontmatter label role for dates and categories; dates use tabular numerals. Descriptions use (.85rem), line-height (1.75), with two-line clamping on desktop and three lines on mobile.
 
@@ -161,7 +161,7 @@ The hierarchy uses size, weight and spacing rather than an ornamental display fa
 
 The main container is centered with a maximum outer width of (74rem), including a responsive gutter (`clamp(1.25rem, 4vw, 3rem)`). Article content has a readable inner measure of (47rem), with the same gutters outside it.
 
-The homepage has no introductory hero copy and shows at most four articles and four projects, both in four columns. Full project and archive pages use three columns. At widths up to (1000px), all use two columns; at widths up to (600px), all use one. Desktop blog gaps are (1.5rem); project gaps are (2.5rem) between rows and (1.75rem) between columns. Mobile cards use (2rem) gaps. The project section follows the blog section across a full-width fine rule.
+The homepage has no introductory hero copy and shows at most four articles and four projects. Article cards use four columns on the homepage and three on the blog archive, then two up to (1000px) and one up to (600px). The homepage project section and project archive use two columns, then one up to (680px). The project section follows the blog section across a full-width fine rule.
 
 The header is a compact wordmark, navigation and an icon-only theme button. It has a minimum height of (100px), reducing to (82px) with wrapping and vertical padding on mobile. The header GitHub shortcut is hidden on mobile. Coarse-pointer navigation, project links and theme selection receive a minimum (44px) target height.
 
@@ -169,11 +169,11 @@ Article tables keep a minimum width of (38rem) inside focusable, labelled horizo
 
 ## Elevation & Depth
 
-The interface uses no box shadows. Open cards sit directly on the page; borders separate sections, while quiet surface fills distinguish code, table headings and the theme button. Cover artwork supplies the visual interest without adding floating panels.
+The interface uses no box shadows. Article cards sit directly on the page. Borders separate sections and frame the project cards. Quiet surface fills distinguish project cards, code, table headings and the theme button.
 
 ## Shapes
 
-Cover images share a (16:9) aspect ratio and the frontmatter cover radius. Cards have no enclosing border, fill or shadow. Original project icons are (24px) square beside the title, with the icon radius. Article images use the control radius; the theme button has a (10px) radius; code blocks use the code-block radius.
+Article covers share a (16:9) aspect ratio and the frontmatter cover radius. Article cards sit directly on the page. Project cards use a fine border, quiet surface fill and (14px) radius. Original project icons are (40px) square beside the title with an (8px) radius. Article images use the control radius; the theme button has a (10px) radius; code blocks use the code-block radius.
 
 Default cover assets are self-contained SVGs on a (1600 × 900) canvas, with (6-unit) rounded strokes and joins. Center the subject, use exact symmetry or equal repeated frames, keep the subject around (55–65%) of the width and leave at least (12%) outer space. Use one main relationship and no more than three supporting elements. Geometry must express the actual article or project.
 
@@ -187,7 +187,7 @@ A quiet open card: a clipped cover, one space step before the copy, muted date, 
 
 ### Project cards
 
-Use the same cover frame and copy rhythm. Preserve the original project icon beside the project name; do not fabricate one for projects without identity assets. Add description, category and underlined source/project links. Konbini retains both its independent project-page link and GitHub repository link.
+Start with the project name and its original icon when available. Follow with the description, category, project-page button where available, and underlined GitHub link. Konbini retains both its independent project-page link and GitHub repository link.
 
 ### Navigation
 
@@ -213,8 +213,8 @@ Interactive focus uses an accent outline (2px), offset (5px), with (3px) roundin
 
 ### Do:
 - **Do** keep blog and projects in vertically arranged sections.
-- **Do** default new covers to the geometric line system after reading the article or project README.
-- **Do** preserve original icons beside project names and omit icons when no original exists.
+- **Do** default new article covers to the geometric line system after reading the article.
+- **Do** look for the original project icon and place it beside the name. Use a text-only card for a project without an original icon.
 - **Do** use the same cover artwork in both themes.
 - **Do** preserve readable article width and horizontally scrollable tables.
 - **Do** preserve system/light/dark selection, remembered preference, visible keyboard focus and reduced-motion support.
