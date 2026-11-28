@@ -1,0 +1,6 @@
+---
+/* SKVL-1 规范页。内容由 scripts/sync-skvl.mjs 从 playground 同步到 src/skvl/spec.html，
+   是一个独立的完整页面（自带样式和脚本），这里原样输出，不套用站点布局。 */
+import spec from '../../skvl/spec.html?raw';
+---
+<Fragment set:html={spec} />

@@ -1,4 +1,10 @@
 ---
+// SKVL-1：英文和数字用自托管的 IBM Plex（不依赖 Google Fonts），中文用系统里的思源黑体 / 苹方 / 微软雅黑 → tokens → 站点样式
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '../skvl/tokens.css';
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import { SITE_TITLE } from '../consts';
@@ -12,8 +18,8 @@ const imageURL = new URL(socialImage, Astro.site ?? Astro.url);
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#111517" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f4f5f5" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#111213" media="(prefers-color-scheme: dark)" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('rss.xml', Astro.site)} />

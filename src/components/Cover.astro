@@ -1,0 +1,19 @@
+---
+/* 封面。public/covers/ 下的 SKVL-1 SVG 封面内联进页面，颜色读 --vl-* 变量，所以会跟随亮暗主题；
+   其他图片（旧的 heroImage 等）仍用 <img>。alt 为空时视为装饰图。 */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+interface Props { src: string; alt?: string; eager?: boolean }
+const { src, alt = '', eager = false } = Astro.props;
+const inline = src.startsWith('/covers/') && src.endsWith('.svg');
+let svg = '';
+if (inline) {
+  const a11y = alt ? `role="img" aria-label="${alt.replace(/"/g, '&quot;')}"` : 'aria-hidden="true" focusable="false"';
+  svg = readFileSync(join(process.cwd(), 'public', src), 'utf8')
+    .replace('width="1600" height="900"', `class="cover-art" ${a11y} preserveAspectRatio="xMidYMid slice"`);
+  if (!alt) svg = svg.replace(/<title>[^<]*<\/title>/, '');
+}
+---
+{inline
+  ? <Fragment set:html={svg} />
+  : <img class="cover-art" src={src} alt={alt} width="1600" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />}

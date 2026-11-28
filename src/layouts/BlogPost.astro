@@ -4,6 +4,8 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import Icon from '../components/Icon.astro';
+import Cover from '../components/Cover.astro';
 type Props = CollectionEntry<'blog'>['data'];
 const { title, description, pubDate, updatedDate, heroImage, cover, tags = [] } = Astro.props;
 const artwork = cover ?? { src: heroImage?.src ?? '/covers/default.svg', alt: title };
@@ -21,9 +23,9 @@ const artwork = cover ?? { src: heroImage?.src ?? '/covers/default.svg', alt: ti
           {description && <p class="post-description">{description}</p>}
           {updatedDate && <p class="post-updated">更新于 <FormattedDate date={updatedDate} format="iso" /></p>}
         </header>
-        <figure class="post-cover wrap"><img src={artwork.src} alt={artwork.alt} width="1600" height="900" decoding="async" /></figure>
+        <figure class="post-cover wrap"><div class="cover-frame"><Cover src={artwork.src} alt={artwork.alt} eager /></div></figure>
         <div class="prose wrap"><slot /></div>
-        <footer class="post-bottom wrap"><a href="/blog/">← 返回全部文章</a></footer>
+        <footer class="post-bottom wrap"><a href="/blog/"><Icon name="arrow" size={16} />返回全部文章</a></footer>
       </article>
     </main>
     <Footer />

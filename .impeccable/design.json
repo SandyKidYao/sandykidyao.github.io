@@ -1,54 +1,124 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-09T06:25:15.875978+00:00",
+  "generatedAt": "2026-11-28T08:26:11+00:00",
   "title": "Design System: SandyKid",
   "extensions": {
     "colorMeta": {
-      "paper": {
+      "bg": {
         "role": "neutral",
-        "displayName": "Paper",
+        "displayName": "Cool Page Gray",
+        "canonical": "#f4f5f5",
+        "cssVar": "--vl-bg",
+        "theme": "light",
+        "purpose": "Page ground (--vl-bg).",
         "tonalRamp": [
-          "oklch(15% 0.0005 247.84)",
-          "oklch(27% 0.0010 247.84)",
-          "oklch(39% 0.0014 247.84)",
-          "oklch(51% 0.0017 247.84)",
-          "oklch(63% 0.0017 247.84)",
-          "oklch(75% 0.0014 247.84)",
-          "oklch(87% 0.0009 247.84)",
-          "oklch(95% 0.0003 247.84)"
+          "oklch(15% 0.0003 197.14)",
+          "oklch(27% 0.0006 197.14)",
+          "oklch(39% 0.0009 197.14)",
+          "oklch(51% 0.0011 197.14)",
+          "oklch(63% 0.0011 197.14)",
+          "oklch(75% 0.0009 197.14)",
+          "oklch(87% 0.0005 197.14)",
+          "oklch(95% 0.0002 197.14)"
         ]
       },
-      "ink": {
+      "surface": {
         "role": "neutral",
-        "displayName": "Ink",
+        "displayName": "Plain White Surface",
+        "canonical": "#ffffff",
+        "cssVar": "--vl-surface",
+        "theme": "light",
+        "purpose": "Raised surfaces: project cards, cover grounds, code blocks (--vl-surface).",
         "tonalRamp": [
-          "oklch(15% 0.0045 256.80)",
-          "oklch(27% 0.0090 256.80)",
-          "oklch(39% 0.0128 256.80)",
-          "oklch(51% 0.0150 256.80)",
-          "oklch(63% 0.0150 256.80)",
-          "oklch(75% 0.0128 256.80)",
-          "oklch(87% 0.0075 256.80)",
-          "oklch(95% 0.0030 256.80)"
+          "oklch(15% 0.0000 89.88)",
+          "oklch(27% 0.0000 89.88)",
+          "oklch(39% 0.0000 89.88)",
+          "oklch(51% 0.0000 89.88)",
+          "oklch(63% 0.0000 89.88)",
+          "oklch(75% 0.0000 89.88)",
+          "oklch(87% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Near-Black Ink",
+        "canonical": "#161718",
+        "cssVar": "--vl-fg",
+        "theme": "light",
+        "purpose": "Primary text and lines; primary cover lines (--vl-fg).",
+        "tonalRamp": [
+          "oklch(15% 0.0008 247.95)",
+          "oklch(27% 0.0015 247.95)",
+          "oklch(39% 0.0021 247.95)",
+          "oklch(51% 0.0025 247.95)",
+          "oklch(63% 0.0025 247.95)",
+          "oklch(75% 0.0021 247.95)",
+          "oklch(87% 0.0013 247.95)",
+          "oklch(95% 0.0005 247.95)"
         ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Muted",
+        "displayName": "Slate Muted",
+        "canonical": "#6a6f73",
+        "cssVar": "--vl-muted",
+        "theme": "light",
+        "purpose": "Secondary text, dates and supporting lines (--vl-muted).",
         "tonalRamp": [
-          "oklch(15% 0.0066 255.61)",
-          "oklch(27% 0.0132 255.61)",
-          "oklch(39% 0.0187 255.61)",
-          "oklch(51% 0.0220 255.61)",
-          "oklch(63% 0.0220 255.61)",
-          "oklch(75% 0.0187 255.61)",
-          "oklch(87% 0.0110 255.61)",
-          "oklch(95% 0.0044 255.61)"
+          "oklch(15% 0.0026 241.78)",
+          "oklch(27% 0.0053 241.78)",
+          "oklch(39% 0.0074 241.78)",
+          "oklch(51% 0.0088 241.78)",
+          "oklch(63% 0.0088 241.78)",
+          "oklch(75% 0.0074 241.78)",
+          "oklch(87% 0.0044 241.78)",
+          "oklch(95% 0.0018 241.78)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Gray Line",
+        "canonical": "#cdd1d3",
+        "cssVar": "--vl-line",
+        "theme": "light",
+        "purpose": "Control borders and card frames (--vl-line).",
+        "tonalRamp": [
+          "oklch(15% 0.0016 228.83)",
+          "oklch(27% 0.0031 228.83)",
+          "oklch(39% 0.0044 228.83)",
+          "oklch(51% 0.0052 228.83)",
+          "oklch(63% 0.0052 228.83)",
+          "oklch(75% 0.0044 228.83)",
+          "oklch(87% 0.0026 228.83)",
+          "oklch(95% 0.0010 228.83)"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Soft Gray Line",
+        "canonical": "#e5e8e9",
+        "cssVar": "--vl-line-soft",
+        "theme": "light",
+        "purpose": "Separators, table rules, cover frames, inline code tone (--vl-line-soft).",
+        "tonalRamp": [
+          "oklch(15% 0.0011 219.53)",
+          "oklch(27% 0.0021 219.53)",
+          "oklch(39% 0.0030 219.53)",
+          "oklch(51% 0.0035 219.53)",
+          "oklch(63% 0.0035 219.53)",
+          "oklch(75% 0.0030 219.53)",
+          "oklch(87% 0.0018 219.53)",
+          "oklch(95% 0.0007 219.53)"
         ]
       },
       "accent": {
         "role": "primary",
-        "displayName": "Accent",
+        "displayName": "SandyKid Blue Point",
+        "canonical": "#3659b5",
+        "cssVar": "--vl-accent",
+        "theme": "light",
+        "purpose": "Mark value: the wordmark dot, the '最新' point, the single point in each cover (--vl-accent).",
         "tonalRamp": [
           "oklch(15% 0.0454 265.46)",
           "oklch(27% 0.0909 265.46)",
@@ -60,429 +130,608 @@
           "oklch(95% 0.0303 265.46)"
         ]
       },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Rule",
-        "tonalRamp": [
-          "oklch(15% 0.0031 261.79)",
-          "oklch(27% 0.0063 261.79)",
-          "oklch(39% 0.0089 261.79)",
-          "oklch(51% 0.0104 261.79)",
-          "oklch(63% 0.0104 261.79)",
-          "oklch(75% 0.0089 261.79)",
-          "oklch(87% 0.0052 261.79)",
-          "oklch(95% 0.0021 261.79)"
-        ]
-      },
-      "surface": {
-        "role": "neutral",
-        "displayName": "Surface",
-        "tonalRamp": [
-          "oklch(15% 0.0019 255.48)",
-          "oklch(27% 0.0037 255.48)",
-          "oklch(39% 0.0053 255.48)",
-          "oklch(51% 0.0062 255.48)",
-          "oklch(63% 0.0062 255.48)",
-          "oklch(75% 0.0053 255.48)",
-          "oklch(87% 0.0031 255.48)",
-          "oklch(95% 0.0012 255.48)"
-        ]
-      },
-      "selection": {
-        "role": "neutral",
-        "displayName": "Selection",
-        "tonalRamp": [
-          "oklch(15% 0.0122 271.89)",
-          "oklch(27% 0.0245 271.89)",
-          "oklch(39% 0.0347 271.89)",
-          "oklch(51% 0.0408 271.89)",
-          "oklch(63% 0.0408 271.89)",
-          "oklch(75% 0.0347 271.89)",
-          "oklch(87% 0.0204 271.89)",
-          "oklch(95% 0.0082 271.89)"
-        ]
-      },
-      "dark-paper": {
-        "role": "neutral",
-        "displayName": "Dark Paper",
-        "tonalRamp": [
-          "oklch(15% 0.0022 229.32)",
-          "oklch(27% 0.0045 229.32)",
-          "oklch(39% 0.0063 229.32)",
-          "oklch(51% 0.0074 229.32)",
-          "oklch(63% 0.0074 229.32)",
-          "oklch(75% 0.0063 229.32)",
-          "oklch(87% 0.0037 229.32)",
-          "oklch(95% 0.0015 229.32)"
-        ]
-      },
-      "dark-ink": {
-        "role": "neutral",
-        "displayName": "Dark Ink",
-        "tonalRamp": [
-          "oklch(15% 0.0027 134.87)",
-          "oklch(27% 0.0054 134.87)",
-          "oklch(39% 0.0076 134.87)",
-          "oklch(51% 0.0090 134.87)",
-          "oklch(63% 0.0090 134.87)",
-          "oklch(75% 0.0076 134.87)",
-          "oklch(87% 0.0045 134.87)",
-          "oklch(95% 0.0018 134.87)"
-        ]
-      },
-      "dark-muted": {
-        "role": "neutral",
-        "displayName": "Dark Muted",
-        "tonalRamp": [
-          "oklch(15% 0.0045 155.49)",
-          "oklch(27% 0.0089 155.49)",
-          "oklch(39% 0.0126 155.49)",
-          "oklch(51% 0.0149 155.49)",
-          "oklch(63% 0.0149 155.49)",
-          "oklch(75% 0.0126 155.49)",
-          "oklch(87% 0.0074 155.49)",
-          "oklch(95% 0.0030 155.49)"
-        ]
-      },
-      "dark-accent": {
+      "accent-ink": {
         "role": "primary",
-        "displayName": "Dark Accent",
+        "displayName": "SandyKid Blue Ink",
+        "canonical": "#3659b5",
+        "cssVar": "--vl-accent-ink",
+        "theme": "light",
+        "purpose": "Text and thin-line value: nav and tag underlines, link underlines, hover borders, focus outline, small labels (--vl-accent-ink).",
         "tonalRamp": [
-          "oklch(15% 0.0376 127.47)",
-          "oklch(27% 0.0752 127.47)",
-          "oklch(39% 0.1065 127.47)",
-          "oklch(51% 0.1253 127.47)",
-          "oklch(63% 0.1253 127.47)",
-          "oklch(75% 0.1065 127.47)",
-          "oklch(87% 0.0626 127.47)",
-          "oklch(95% 0.0251 127.47)"
+          "oklch(15% 0.0454 265.46)",
+          "oklch(27% 0.0909 265.46)",
+          "oklch(39% 0.1288 265.46)",
+          "oklch(51% 0.1515 265.46)",
+          "oklch(63% 0.1515 265.46)",
+          "oklch(75% 0.1288 265.46)",
+          "oklch(87% 0.0757 265.46)",
+          "oklch(95% 0.0303 265.46)"
         ]
       },
-      "dark-rule": {
-        "role": "neutral",
-        "displayName": "Dark Rule",
+      "second": {
+        "role": "secondary",
+        "displayName": "Split-Complement Amber",
+        "canonical": "#bc671c",
+        "cssVar": "--vl-second",
+        "theme": "light",
+        "purpose": "Derived secondary mark; reserved for waiting states and chart references, unused on the site (--vl-second).",
         "tonalRamp": [
-          "oklch(15% 0.0051 152.03)",
-          "oklch(27% 0.0102 152.03)",
-          "oklch(39% 0.0144 152.03)",
-          "oklch(51% 0.0170 152.03)",
-          "oklch(63% 0.0170 152.03)",
-          "oklch(75% 0.0144 152.03)",
-          "oklch(87% 0.0085 152.03)",
-          "oklch(95% 0.0034 152.03)"
+          "oklch(15% 0.0408 55.85)",
+          "oklch(27% 0.0816 55.85)",
+          "oklch(39% 0.1156 55.85)",
+          "oklch(51% 0.1360 55.85)",
+          "oklch(63% 0.1360 55.85)",
+          "oklch(75% 0.1156 55.85)",
+          "oklch(87% 0.0680 55.85)",
+          "oklch(95% 0.0272 55.85)"
+        ]
+      },
+      "second-ink": {
+        "role": "secondary",
+        "displayName": "Split-Complement Amber Ink",
+        "canonical": "#a75500",
+        "cssVar": "--vl-second-ink",
+        "theme": "light",
+        "purpose": "Text/line value of second (--vl-second-ink).",
+        "tonalRamp": [
+          "oklch(15% 0.0399 55.19)",
+          "oklch(27% 0.0799 55.19)",
+          "oklch(39% 0.1131 55.19)",
+          "oklch(51% 0.1331 55.19)",
+          "oklch(63% 0.1331 55.19)",
+          "oklch(75% 0.1131 55.19)",
+          "oklch(87% 0.0666 55.19)",
+          "oklch(95% 0.0266 55.19)"
+        ]
+      },
+      "third": {
+        "role": "tertiary",
+        "displayName": "Split-Complement Olive",
+        "canonical": "#7e8901",
+        "cssVar": "--vl-third",
+        "theme": "light",
+        "purpose": "Derived tertiary mark; reserved for chart comparison lines, unused on the site (--vl-third).",
+        "tonalRamp": [
+          "oklch(15% 0.0408 115.30)",
+          "oklch(27% 0.0817 115.30)",
+          "oklch(39% 0.1157 115.30)",
+          "oklch(51% 0.1361 115.30)",
+          "oklch(63% 0.1361 115.30)",
+          "oklch(75% 0.1157 115.30)",
+          "oklch(87% 0.0681 115.30)",
+          "oklch(95% 0.0272 115.30)"
+        ]
+      },
+      "third-ink": {
+        "role": "tertiary",
+        "displayName": "Split-Complement Olive Ink",
+        "canonical": "#6c7600",
+        "cssVar": "--vl-third-ink",
+        "theme": "light",
+        "purpose": "Text/line value of third (--vl-third-ink).",
+        "tonalRamp": [
+          "oklch(15% 0.0368 115.50)",
+          "oklch(27% 0.0736 115.50)",
+          "oklch(39% 0.1042 115.50)",
+          "oklch(51% 0.1226 115.50)",
+          "oklch(63% 0.1226 115.50)",
+          "oklch(75% 0.1042 115.50)",
+          "oklch(87% 0.0613 115.50)",
+          "oklch(95% 0.0245 115.50)"
+        ]
+      },
+      "danger": {
+        "role": "neutral",
+        "displayName": "Signal Red",
+        "canonical": "#d7372b",
+        "cssVar": "--vl-danger",
+        "theme": "light",
+        "purpose": "Errors only (--vl-danger).",
+        "tonalRamp": [
+          "oklch(15% 0.0595 29.02)",
+          "oklch(27% 0.1191 29.02)",
+          "oklch(39% 0.1687 29.02)",
+          "oklch(51% 0.1985 29.02)",
+          "oklch(63% 0.1985 29.02)",
+          "oklch(75% 0.1687 29.02)",
+          "oklch(87% 0.0992 29.02)",
+          "oklch(95% 0.0397 29.02)"
+        ]
+      },
+      "danger-ink": {
+        "role": "neutral",
+        "displayName": "Signal Red Ink",
+        "canonical": "#b8291f",
+        "cssVar": "--vl-danger-ink",
+        "theme": "light",
+        "purpose": "Error text (--vl-danger-ink).",
+        "tonalRamp": [
+          "oklch(15% 0.0542 29.08)",
+          "oklch(27% 0.1085 29.08)",
+          "oklch(39% 0.1537 29.08)",
+          "oklch(51% 0.1808 29.08)",
+          "oklch(63% 0.1808 29.08)",
+          "oklch(75% 0.1537 29.08)",
+          "oklch(87% 0.0904 29.08)",
+          "oklch(95% 0.0362 29.08)"
+        ]
+      },
+      "dark-bg": {
+        "role": "neutral",
+        "displayName": "Dark Page Gray",
+        "canonical": "#111213",
+        "cssVar": "--vl-bg",
+        "theme": "dark",
+        "purpose": "Dark page ground, tuned separately rather than inverted.",
+        "tonalRamp": [
+          "oklch(15% 0.0008 247.97)",
+          "oklch(27% 0.0016 247.97)",
+          "oklch(39% 0.0022 247.97)",
+          "oklch(51% 0.0026 247.97)",
+          "oklch(63% 0.0026 247.97)",
+          "oklch(75% 0.0022 247.97)",
+          "oklch(87% 0.0013 247.97)",
+          "oklch(95% 0.0005 247.97)"
         ]
       },
       "dark-surface": {
         "role": "neutral",
         "displayName": "Dark Surface",
+        "canonical": "#191b1c",
+        "cssVar": "--vl-surface",
+        "theme": "dark",
+        "purpose": "Dark raised surfaces.",
         "tonalRamp": [
-          "oklch(15% 0.0041 163.62)",
-          "oklch(27% 0.0082 163.62)",
-          "oklch(39% 0.0116 163.62)",
-          "oklch(51% 0.0137 163.62)",
-          "oklch(63% 0.0137 163.62)",
-          "oklch(75% 0.0116 163.62)",
-          "oklch(87% 0.0068 163.62)",
-          "oklch(95% 0.0027 163.62)"
+          "oklch(15% 0.0011 228.97)",
+          "oklch(27% 0.0022 228.97)",
+          "oklch(39% 0.0031 228.97)",
+          "oklch(51% 0.0036 228.97)",
+          "oklch(63% 0.0036 228.97)",
+          "oklch(75% 0.0031 228.97)",
+          "oklch(87% 0.0018 228.97)",
+          "oklch(95% 0.0007 228.97)"
         ]
       },
-      "dark-selection": {
+      "dark-fg": {
         "role": "neutral",
-        "displayName": "Dark Selection",
+        "displayName": "Pale Ink",
+        "canonical": "#e9ebec",
+        "cssVar": "--vl-fg",
+        "theme": "dark",
+        "purpose": "Dark primary text and lines.",
         "tonalRamp": [
-          "oklch(15% 0.0160 147.23)",
-          "oklch(27% 0.0320 147.23)",
-          "oklch(39% 0.0453 147.23)",
-          "oklch(51% 0.0533 147.23)",
-          "oklch(63% 0.0533 147.23)",
-          "oklch(75% 0.0453 147.23)",
-          "oklch(87% 0.0266 147.23)",
-          "oklch(95% 0.0107 147.23)"
+          "oklch(15% 0.0008 228.79)",
+          "oklch(27% 0.0015 228.79)",
+          "oklch(39% 0.0022 228.79)",
+          "oklch(51% 0.0025 228.79)",
+          "oklch(63% 0.0025 228.79)",
+          "oklch(75% 0.0022 228.79)",
+          "oklch(87% 0.0013 228.79)",
+          "oklch(95% 0.0005 228.79)"
         ]
       },
-      "cover-blue-bg": {
+      "dark-muted": {
         "role": "neutral",
-        "displayName": "Cover Blue Bg",
+        "displayName": "Dark Slate Muted",
+        "canonical": "#959b9f",
+        "cssVar": "--vl-muted",
+        "theme": "dark",
+        "purpose": "Dark secondary text.",
         "tonalRamp": [
-          "oklch(15% 0.0059 270.20)",
-          "oklch(27% 0.0118 270.20)",
-          "oklch(39% 0.0168 270.20)",
-          "oklch(51% 0.0197 270.20)",
-          "oklch(63% 0.0197 270.20)",
-          "oklch(75% 0.0168 270.20)",
-          "oklch(87% 0.0099 270.20)",
-          "oklch(95% 0.0039 270.20)"
+          "oklch(15% 0.0027 236.63)",
+          "oklch(27% 0.0055 236.63)",
+          "oklch(39% 0.0077 236.63)",
+          "oklch(51% 0.0091 236.63)",
+          "oklch(63% 0.0091 236.63)",
+          "oklch(75% 0.0077 236.63)",
+          "oklch(87% 0.0045 236.63)",
+          "oklch(95% 0.0018 236.63)"
         ]
       },
-      "cover-blue-line": {
+      "dark-line": {
         "role": "neutral",
-        "displayName": "Cover Blue Line",
+        "displayName": "Dark Line",
+        "canonical": "#3a3e41",
+        "cssVar": "--vl-line",
+        "theme": "dark",
+        "purpose": "Dark control borders and card frames.",
         "tonalRamp": [
-          "oklch(15% 0.0321 269.17)",
-          "oklch(27% 0.0643 269.17)",
-          "oklch(39% 0.0911 269.17)",
-          "oklch(51% 0.1072 269.17)",
-          "oklch(63% 0.1072 269.17)",
-          "oklch(75% 0.0911 269.17)",
-          "oklch(87% 0.0536 269.17)",
-          "oklch(95% 0.0214 269.17)"
+          "oklch(15% 0.0022 240.03)",
+          "oklch(27% 0.0045 240.03)",
+          "oklch(39% 0.0064 240.03)",
+          "oklch(51% 0.0075 240.03)",
+          "oklch(63% 0.0075 240.03)",
+          "oklch(75% 0.0064 240.03)",
+          "oklch(87% 0.0037 240.03)",
+          "oklch(95% 0.0015 240.03)"
         ]
       },
-      "cover-green-bg": {
+      "dark-line-soft": {
         "role": "neutral",
-        "displayName": "Cover Green Bg",
+        "displayName": "Dark Soft Line",
+        "canonical": "#25282a",
+        "cssVar": "--vl-line-soft",
+        "theme": "dark",
+        "purpose": "Dark separators and cover frames.",
         "tonalRamp": [
-          "oklch(15% 0.0035 162.04)",
-          "oklch(27% 0.0070 162.04)",
-          "oklch(39% 0.0099 162.04)",
-          "oklch(51% 0.0117 162.04)",
-          "oklch(63% 0.0117 162.04)",
-          "oklch(75% 0.0099 162.04)",
-          "oklch(87% 0.0058 162.04)",
-          "oklch(95% 0.0023 162.04)"
+          "oklch(15% 0.0017 236.74)",
+          "oklch(27% 0.0034 236.74)",
+          "oklch(39% 0.0048 236.74)",
+          "oklch(51% 0.0057 236.74)",
+          "oklch(63% 0.0057 236.74)",
+          "oklch(75% 0.0048 236.74)",
+          "oklch(87% 0.0029 236.74)",
+          "oklch(95% 0.0011 236.74)"
         ]
       },
-      "cover-green-line": {
-        "role": "neutral",
-        "displayName": "Cover Green Line",
+      "dark-accent": {
+        "role": "primary",
+        "displayName": "Lifted Blue Point",
+        "canonical": "#658dee",
+        "cssVar": "--vl-accent",
+        "theme": "dark",
+        "purpose": "Dark accent mark value.",
         "tonalRamp": [
-          "oklch(15% 0.0137 170.19)",
-          "oklch(27% 0.0274 170.19)",
-          "oklch(39% 0.0388 170.19)",
-          "oklch(51% 0.0457 170.19)",
-          "oklch(63% 0.0457 170.19)",
-          "oklch(75% 0.0388 170.19)",
-          "oklch(87% 0.0228 170.19)",
-          "oklch(95% 0.0091 170.19)"
+          "oklch(15% 0.0454 265.56)",
+          "oklch(27% 0.0908 265.56)",
+          "oklch(39% 0.1287 265.56)",
+          "oklch(51% 0.1514 265.56)",
+          "oklch(63% 0.1514 265.56)",
+          "oklch(75% 0.1287 265.56)",
+          "oklch(87% 0.0757 265.56)",
+          "oklch(95% 0.0303 265.56)"
         ]
       },
-      "cover-purple-bg": {
-        "role": "neutral",
-        "displayName": "Cover Purple Bg",
+      "dark-accent-ink": {
+        "role": "primary",
+        "displayName": "Lifted Blue Ink",
+        "canonical": "#95b6ff",
+        "cssVar": "--vl-accent-ink",
+        "theme": "dark",
+        "purpose": "Dark accent text and thin-line value.",
         "tonalRamp": [
-          "oklch(15% 0.0051 304.79)",
-          "oklch(27% 0.0101 304.79)",
-          "oklch(39% 0.0144 304.79)",
-          "oklch(51% 0.0169 304.79)",
-          "oklch(63% 0.0169 304.79)",
-          "oklch(75% 0.0144 304.79)",
-          "oklch(87% 0.0085 304.79)",
-          "oklch(95% 0.0034 304.79)"
+          "oklch(15% 0.0333 265.26)",
+          "oklch(27% 0.0666 265.26)",
+          "oklch(39% 0.0944 265.26)",
+          "oklch(51% 0.1110 265.26)",
+          "oklch(63% 0.1110 265.26)",
+          "oklch(75% 0.0944 265.26)",
+          "oklch(87% 0.0555 265.26)",
+          "oklch(95% 0.0222 265.26)"
         ]
       },
-      "cover-purple-line": {
-        "role": "neutral",
-        "displayName": "Cover Purple Line",
+      "dark-second": {
+        "role": "secondary",
+        "displayName": "Dark Amber",
+        "canonical": "#d07934",
+        "cssVar": "--vl-second",
+        "theme": "dark",
+        "purpose": "Dark second mark.",
         "tonalRamp": [
-          "oklch(15% 0.0242 301.85)",
-          "oklch(27% 0.0483 301.85)",
-          "oklch(39% 0.0684 301.85)",
-          "oklch(51% 0.0805 301.85)",
-          "oklch(63% 0.0805 301.85)",
-          "oklch(75% 0.0684 301.85)",
-          "oklch(87% 0.0403 301.85)",
-          "oklch(95% 0.0161 301.85)"
+          "oklch(15% 0.0407 55.53)",
+          "oklch(27% 0.0815 55.53)",
+          "oklch(39% 0.1154 55.53)",
+          "oklch(51% 0.1358 55.53)",
+          "oklch(63% 0.1358 55.53)",
+          "oklch(75% 0.1154 55.53)",
+          "oklch(87% 0.0679 55.53)",
+          "oklch(95% 0.0272 55.53)"
         ]
       },
-      "cover-sand-bg": {
-        "role": "neutral",
-        "displayName": "Cover Sand Bg",
+      "dark-second-ink": {
+        "role": "secondary",
+        "displayName": "Dark Amber Ink",
+        "canonical": "#f99e5c",
+        "cssVar": "--vl-second-ink",
+        "theme": "dark",
+        "purpose": "Dark second text/line.",
         "tonalRamp": [
-          "oklch(15% 0.0038 86.83)",
-          "oklch(27% 0.0077 86.83)",
-          "oklch(39% 0.0109 86.83)",
-          "oklch(51% 0.0128 86.83)",
-          "oklch(63% 0.0128 86.83)",
-          "oklch(75% 0.0109 86.83)",
-          "oklch(87% 0.0064 86.83)",
-          "oklch(95% 0.0026 86.83)"
+          "oklch(15% 0.0408 55.12)",
+          "oklch(27% 0.0816 55.12)",
+          "oklch(39% 0.1156 55.12)",
+          "oklch(51% 0.1360 55.12)",
+          "oklch(63% 0.1360 55.12)",
+          "oklch(75% 0.1156 55.12)",
+          "oklch(87% 0.0680 55.12)",
+          "oklch(95% 0.0272 55.12)"
         ]
       },
-      "cover-sand-line": {
-        "role": "neutral",
-        "displayName": "Cover Sand Line",
+      "dark-third": {
+        "role": "tertiary",
+        "displayName": "Dark Olive",
+        "canonical": "#8f9b26",
+        "cssVar": "--vl-third",
+        "theme": "dark",
+        "purpose": "Dark third mark.",
         "tonalRamp": [
-          "oklch(15% 0.0156 66.43)",
-          "oklch(27% 0.0312 66.43)",
-          "oklch(39% 0.0443 66.43)",
-          "oklch(51% 0.0521 66.43)",
-          "oklch(63% 0.0521 66.43)",
-          "oklch(75% 0.0443 66.43)",
-          "oklch(87% 0.0260 66.43)",
-          "oklch(95% 0.0104 66.43)"
+          "oklch(15% 0.0408 115.41)",
+          "oklch(27% 0.0816 115.41)",
+          "oklch(39% 0.1157 115.41)",
+          "oklch(51% 0.1361 115.41)",
+          "oklch(63% 0.1361 115.41)",
+          "oklch(75% 0.1157 115.41)",
+          "oklch(87% 0.0680 115.41)",
+          "oklch(95% 0.0272 115.41)"
         ]
       },
-      "cover-peach-bg": {
-        "role": "neutral",
-        "displayName": "Cover Peach Bg",
+      "dark-third-ink": {
+        "role": "tertiary",
+        "displayName": "Dark Olive Ink",
+        "canonical": "#b4c253",
+        "cssVar": "--vl-third-ink",
+        "theme": "dark",
+        "purpose": "Dark third text/line.",
         "tonalRamp": [
-          "oklch(15% 0.0044 64.33)",
-          "oklch(27% 0.0087 64.33)",
-          "oklch(39% 0.0124 64.33)",
-          "oklch(51% 0.0146 64.33)",
-          "oklch(63% 0.0146 64.33)",
-          "oklch(75% 0.0124 64.33)",
-          "oklch(87% 0.0073 64.33)",
-          "oklch(95% 0.0029 64.33)"
+          "oklch(15% 0.0410 115.66)",
+          "oklch(27% 0.0819 115.66)",
+          "oklch(39% 0.1160 115.66)",
+          "oklch(51% 0.1365 115.66)",
+          "oklch(63% 0.1365 115.66)",
+          "oklch(75% 0.1160 115.66)",
+          "oklch(87% 0.0683 115.66)",
+          "oklch(95% 0.0273 115.66)"
         ]
       },
-      "cover-peach-line": {
+      "dark-danger": {
         "role": "neutral",
-        "displayName": "Cover Peach Line",
+        "displayName": "Dark Signal Red",
+        "canonical": "#ff6b5e",
+        "cssVar": "--vl-danger",
+        "theme": "dark",
+        "purpose": "Dark errors only.",
         "tonalRamp": [
-          "oklch(15% 0.0192 55.12)",
-          "oklch(27% 0.0384 55.12)",
-          "oklch(39% 0.0544 55.12)",
-          "oklch(51% 0.0641 55.12)",
-          "oklch(63% 0.0641 55.12)",
-          "oklch(75% 0.0544 55.12)",
-          "oklch(87% 0.0320 55.12)",
-          "oklch(95% 0.0128 55.12)"
+          "oklch(15% 0.0549 27.67)",
+          "oklch(27% 0.1099 27.67)",
+          "oklch(39% 0.1557 27.67)",
+          "oklch(51% 0.1831 27.67)",
+          "oklch(63% 0.1831 27.67)",
+          "oklch(75% 0.1557 27.67)",
+          "oklch(87% 0.0916 27.67)",
+          "oklch(95% 0.0366 27.67)"
+        ]
+      },
+      "dark-danger-ink": {
+        "role": "neutral",
+        "displayName": "Dark Signal Red Ink",
+        "canonical": "#ff8a80",
+        "cssVar": "--vl-danger-ink",
+        "theme": "dark",
+        "purpose": "Dark error text.",
+        "tonalRamp": [
+          "oklch(15% 0.0431 26.08)",
+          "oklch(27% 0.0861 26.08)",
+          "oklch(39% 0.1220 26.08)",
+          "oklch(51% 0.1435 26.08)",
+          "oklch(63% 0.1435 26.08)",
+          "oklch(75% 0.1220 26.08)",
+          "oklch(87% 0.0718 26.08)",
+          "oklch(95% 0.0287 26.08)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Homepage headline."
+        "purpose": "Article titles; 28px on mobile."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section headings."
+        "purpose": "Archive and project page headings."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Homepage section headings and prose h2."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Article card titles."
+        "purpose": "Card titles, project names and prose h3."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Shared interface text."
+        "purpose": "Interface text and project descriptions."
       },
       "article": {
         "displayName": "Article",
-        "purpose": "Readable long-form article prose."
+        "purpose": "Article prose, the one exception to the UI scale; 16px at <=600px."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Navigation, card descriptions, tables, section counts."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "12px sans: tags; table headings use it at weight 500."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Dates and categories with tabular date numerals."
+        "purpose": "12px mono: dates, filter label, footer, filter counts."
       },
       "code": {
         "displayName": "Code",
-        "purpose": "Article inline code."
+        "purpose": "Inline code and code blocks in IBM Plex Mono."
       }
     },
-    "shadows": [],
+    "shadows": [
+      {
+        "name": "latest-ring",
+        "value": "0 0 0 2px var(--vl-bg), 0 0 0 3.25px var(--vl-accent-ink)",
+        "purpose": "The only box-shadow: the spread ring around the 最新 point, drawing the SKVL-1 running ring (a shape, not elevation)."
+      },
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "No shadows for depth. Hierarchy comes from 1px borders, bg versus surface, and whitespace."
+      }
+    ],
     "motion": [
       {
-        "name": "cover-hover",
-        "value": "transform 300ms cubic-bezier(.2,.7,.2,1)",
-        "purpose": "On hover-capable devices, scale the cover image to 1.025 inside its clipped frame."
+        "name": "vl-ease",
+        "value": "cubic-bezier(0.37, 0.56, 0.28, 1)",
+        "purpose": "The only easing; set by the radius knob."
+      },
+      {
+        "name": "vl-dur-state",
+        "value": "320ms",
+        "purpose": "Hover and color/border changes: nav, theme button, tag filter, card tags, cover border, project-page button, more link."
+      },
+      {
+        "name": "vl-dur-pop",
+        "value": "420ms",
+        "purpose": "Pop-in of new elements (defined by SKVL-1; not used on the site yet)."
+      },
+      {
+        "name": "vl-dur-draw",
+        "value": "600ms",
+        "purpose": "Line drawing (defined; not used on the site yet)."
+      },
+      {
+        "name": "vl-dur-flow",
+        "value": "1500ms",
+        "purpose": "Flow along a connection (defined; not used on the site yet)."
+      },
+      {
+        "name": "vl-dur-breath",
+        "value": "2400ms",
+        "purpose": "Running-state breathing (defined; not used on the site yet)."
+      },
+      {
+        "name": "no-hover-scale",
+        "value": "transform: none",
+        "purpose": "Covers and cards never scale, move or parallax on hover; hover is a border/underline color change only."
       },
       {
         "name": "reduced-motion",
-        "value": "transition: none; scroll-behavior: auto",
-        "purpose": "Remove cover transitions and smooth page scrolling when reduced motion is requested."
+        "value": "--vl-dur-*: 0ms; scroll-behavior: auto",
+        "purpose": "prefers-reduced-motion zeroes every duration and disables smooth scrolling."
       }
     ],
     "breakpoints": [
       {
         "name": "two-columns",
-        "value": "1000px"
+        "value": "1000px",
+        "purpose": "max-width: home article grid 4 to 2 columns, archive 3 to 2."
       },
       {
-        "name": "single-column",
-        "value": "600px"
+        "name": "projects-single",
+        "value": "680px",
+        "purpose": "max-width: project grid 2 to 1 column, card padding 24 to 16px."
+      },
+      {
+        "name": "mobile",
+        "value": "600px",
+        "purpose": "max-width: article grids 1 column, header 64px and wraps, GitHub nav hidden, prose 16px, article title 28px."
+      },
+      {
+        "name": "coarse-pointer",
+        "value": "(pointer: coarse)",
+        "purpose": "Nav, footer, project, tag and more links get 44px min-height; theme button becomes 44px square."
       }
     ]
   },
   "components": [
     {
-      "name": "Theme icon button",
-      "kind": "custom",
-      "refersTo": "theme-button",
-      "description": "Icon-only native button cycling system/light/dark with current-state and next-action accessible labels.",
-      "html": "<button class=\"ds-theme\" type=\"button\" aria-label=\"当前跟随系统，切换到暗色\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/></svg></button>",
-      "css": ".ds-theme{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid var(--rule,#e1e5ec);border-radius:10px;background:transparent;color:var(--muted,#606975);cursor:pointer}.ds-theme:hover{background:var(--surface,#f0f3f7);color:var(--accent,#3659b5)}.ds-theme:focus-visible{outline:2px solid var(--accent,#3659b5);outline-offset:5px}@media(pointer:coarse){.ds-theme{width:44px;height:44px}}"
+      "name": "Header with wordmark",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "80px header on a soft rule: muted kaomoji glyph, SandyKid with the accent dot (the site's most fixed use of the accent), muted text nav whose current page gets ink text and a 1.5px accent underline, and the bordered theme button.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-wordmark\" href=\"#\"><span class=\"ds-glyph\" aria-hidden=\"true\">ᕕ( ᐛ )ᕗ</span><span>SandyKid<span class=\"ds-dot\">.</span></span></a><div class=\"ds-actions\"><nav class=\"ds-nav\" aria-label=\"主导航\"><a href=\"#\" aria-current=\"page\">博客</a><a href=\"#\">项目</a><a href=\"#\">GitHub</a></nav><button class=\"ds-theme\" type=\"button\" aria-label=\"当前跟随系统，切换到暗色\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12.5\" rx=\"1.4\"/><path d=\"M8.5 20.5 H15.5 M12 16.5 V20.5\"/></svg></button></div></header>",
+      "css": ".ds-header{font-family:var(--vl-font-sans,'IBM Plex Sans','Noto Sans SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif);color:var(--vl-fg,#161718);min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-inline:16px;border-bottom:1px solid var(--vl-line-soft,#e5e8e9)}.ds-wordmark{display:inline-flex;align-items:baseline;gap:12px;white-space:nowrap;font-size:var(--vl-text-xl,22px);font-weight:500;letter-spacing:-.01em;color:inherit;text-decoration:none}.ds-glyph{font-size:.82em;font-weight:400;letter-spacing:normal;color:var(--vl-muted,#6a6f73)}.ds-dot{color:var(--vl-accent,#3659b5)}.ds-actions{display:flex;align-items:center;gap:32px}.ds-nav{display:flex;align-items:center;gap:24px;font-size:var(--vl-text-sm,13px)}.ds-nav a{padding-block:8px;color:var(--vl-muted,#6a6f73);text-decoration:none;border-bottom:1.5px solid transparent;transition:color var(--vl-dur-state,320ms) var(--vl-ease,cubic-bezier(0.37,0.56,0.28,1)),border-color var(--vl-dur-state,320ms) var(--vl-ease,cubic-bezier(0.37,0.56,0.28,1))}.ds-nav a:hover{color:var(--vl-fg,#161718)}.ds-nav a[aria-current]{color:var(--vl-fg,#161718);border-bottom-color:var(--vl-accent-ink,#3659b5)}.ds-header a:focus-visible{outline:2px solid var(--vl-accent-ink,#3659b5);outline-offset:3px;border-radius:var(--vl-r-xs,1.4px)}.ds-theme{width:var(--vl-control-h,36px);height:var(--vl-control-h,36px);display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--vl-line,#cdd1d3);border-radius:var(--vl-r-sm,2.8px);background:transparent;color:var(--vl-muted,#6a6f73);cursor:pointer;transition:color var(--vl-dur-state,320ms) var(--vl-ease,cubic-bezier(0.37,0.56,0.28,1)),border-color var(--vl-dur-state,320ms) var(--vl-ease,cubic-bezier(0.37,0.56,0.28,1))}.ds-theme:hover{color:var(--vl-fg,#161718);border-color:var(--vl-fg,#161718)}.ds-theme:focus-visible{outline:2px solid var(--vl-accent-ink,#3659b5);outline-offset:3px;border-radius:var(--vl-r-xs,1.4px)}.ds-icon{display:block}@media(pointer:coarse){.ds-theme{width:44px;height:44px}}@media(max-width:600px){.ds-header{min-height:64px;flex-wrap:wrap;gap:12px;padding-block:12px}.ds-wordmark{font-size:var(--vl-text-lg,18px)}.ds-actions,.ds-nav{gap:16px}.ds-nav a:last-child{display:none}}@media(pointer:coarse){.ds-nav a{min-height:44px;display:inline-flex;align-items:center}}"
     },
     {
-      "name": "Main navigation",
-      "kind": "nav",
-      "refersTo": "card-title",
-      "description": "Text navigation with an accented and underlined current page.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"主导航\"><a href=\"#blog\" aria-current=\"page\">博客</a><a href=\"#projects\">项目</a><a href=\"https://github.com/SandyKidYao\">GitHub</a></nav>",
-      "css": ".ds-nav{font-family:var(--font-body,\"Helvetica Neue\",\"PingFang SC\",\"Microsoft YaHei\",Arial,sans-serif);color:var(--ink,#20252c);display:flex;align-items:center;gap:1.65rem;font-size:.875rem}.ds-nav a{color:inherit;text-decoration:none;padding:.5rem 0;text-underline-offset:.22em}.ds-nav a[aria-current]{color:var(--accent,#3659b5);text-decoration:underline;text-decoration-thickness:1px}.ds-nav a:hover{color:var(--accent,#3659b5)}.ds-nav a:focus-visible { outline:2px solid var(--accent,#3659b5); outline-offset:5px; border-radius:3px; }@media(max-width:600px){.ds-nav{gap:1rem;font-size:.82rem}}@media(pointer:coarse){.ds-nav a{min-height:44px;display:inline-flex;align-items:center}}"
+      "name": "Theme button",
+      "kind": "button",
+      "refersTo": "theme-button",
+      "description": "Bordered square icon button (36px, 44px on coarse pointers) showing the SKVL-1 monitor, sun or moon icon for the current preference; cycles system, opposite of OS, remaining theme; remembers sk-theme.",
+      "html": "<div style=\"display:flex;gap:12px\"><button class=\"ds-theme\" type=\"button\" aria-label=\"当前跟随系统，切换到暗色\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12.5\" rx=\"1.4\"/><path d=\"M8.5 20.5 H15.5 M12 16.5 V20.5\"/></svg></button><button class=\"ds-theme\" type=\"button\" aria-label=\"当前亮色，切换到跟随系统\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5 V4.5 M12 19.5 V21.5 M2.5 12 H4.5 M19.5 12 H21.5 M5.3 5.3 L6.7 6.7 M17.3 17.3 L18.7 18.7 M5.3 18.7 L6.7 17.3 M17.3 6.7 L18.7 5.3\"/></svg></button><button class=\"ds-theme\" type=\"button\" aria-label=\"当前暗色，切换到亮色\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M20 14.2 A8.5 8.5 0 1 1 9.8 4 A6.6 6.6 0 0 0 20 14.2 Z\"/></svg></button></div>",
+      "css": ".ds-theme{width:var(--vl-control-h,36px);height:var(--vl-control-h,36px);display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--vl-line,#cdd1d3);border-radius:var(--vl-r-sm,2.8px);background:transparent;color:var(--vl-muted,#6a6f73);cursor:pointer;transition:color var(--vl-dur-state,320ms) var(--vl-ease,cubic-bezier(0.37,0.56,0.28,1)),border-color var(--vl-dur-state,320ms) var(--vl-ease,cubic-bezier(0.37,0.56,0.28,1))}.ds-theme:hover{color:var(--vl-fg,#161718);border-color:var(--vl-fg,#161718)}.ds-theme:focus-visible{outline:2px solid var(--vl-accent-ink,#3659b5);outline-offset:3px;border-radius:var(--vl-r-xs,1.4px)}.ds-icon{display:block}@media(pointer:coarse){.ds-theme{width:44px;height:44px}}"
     },
     {
       "name": "Article card",
       "kind": "card",
-      "refersTo": "cover",
-      "description": "Open illustrated card; the geometric preview is a specimen, not a shipping cover.",
-      "html": "<article class=\"ds-card\"><a class=\"ds-cover\" href=\"#article\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 1600 900\" role=\"img\" aria-label=\"Geometric frame sample\"><rect width=\"1600\" height=\"900\" fill=\"#E1E6F4\"/><g fill=\"none\" stroke=\"#5267A9\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"400\" y=\"250\" width=\"800\" height=\"400\" rx=\"24\"/><path d=\"M800 250v400\"/><circle cx=\"600\" cy=\"450\" r=\"90\"/><circle cx=\"1000\" cy=\"450\" r=\"90\"/></g></svg></a><div class=\"ds-copy\"><p class=\"ds-meta\">2026-11-09</p><h3><a href=\"#article\">文章标题</a></h3><p class=\"ds-description\">文章摘要以清晰、克制的文字呈现。</p></div></article>",
-      "css": ".ds-card{font-family:var(--font-body,\"Helvetica Neue\",\"PingFang SC\",\"Microsoft YaHei\",Arial,sans-serif);color:var(--ink,#20252c);max-width:360px;min-width:0}.ds-cover{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:var(--surface,#f0f3f7)}.ds-cover svg{display:block;width:100%;height:100%;transition:transform 300ms cubic-bezier(.2,.7,.2,1)}.ds-copy{padding-top:1rem}.ds-meta{margin:0;color:var(--muted,#606975);font-size:.75rem;line-height:1.65;font-variant-numeric:tabular-nums}.ds-card h3{margin:.4rem 0 0;font-weight:600;font-size:1.1rem;line-height:1.55;letter-spacing:-.025em}.ds-card a{color:inherit;text-decoration:none}.ds-card a:hover{color:var(--accent,#3659b5)}.ds-card a:focus-visible { outline:2px solid var(--accent,#3659b5); outline-offset:5px; border-radius:3px; }.ds-description{margin:.45rem 0 0;color:var(--muted,#606975);font-size:.85rem;line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}@media(hover:hover){.ds-card:hover .ds-cover svg{transform:scale(1.025)}}@media(prefers-reduced-motion:reduce){.ds-cover svg{transition:none}}@media(max-width:600px){.ds-card h3{font-size:1.15rem}.ds-description{-webkit-line-clamp:3}}"
+      "refersTo": "article-cover",
+      "description": "Open card: bordered 16:9 inline theme-aware cover, mono date with the '最新' running mark on the newest post, title, two-line description, pill tags. Hover turns the cover border accent and underlines the title; nothing scales.",
+      "html": "<article class=\"ds-card\"><a class=\"ds-cover\" href=\"#\" tabindex=\"-1\" aria-hidden=\"true\"><svg class=\"ds-cover-art\" viewBox=\"0 0 1600 900\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"1600\" height=\"900\" style=\"fill:var(--vl-surface, #ffffff)\"/><g fill=\"none\" style=\"stroke:var(--vl-fg, #161718)\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"610\" y=\"260\" width=\"380\" height=\"380\" rx=\"66.5\"/><circle cx=\"800\" cy=\"450\" r=\"80\"/><rect x=\"778\" y=\"428\" width=\"44\" height=\"44\" rx=\"7.7\" style=\"fill:var(--vl-accent, #3659b5);stroke:none\"/></g></svg></a><div class=\"ds-copy\"><p class=\"ds-meta\"><span class=\"ds-latest\">最新</span><time>2026-11-09</time></p><h3><a href=\"#\">文章标题</a></h3><p class=\"ds-desc\">文章摘要以清晰、克制的文字呈现，最多两行。</p><ul class=\"ds-tags\" aria-label=\"文章标签\"><li><a href=\"#\">软件工程</a></li><li><a href=\"#\">AI</a></li></ul></div></article>",
+      "css": ".ds-card{font-family:var(--vl-font-sans,'IBM Plex Sans','Noto Sans SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif);color:var(--vl-fg,#161718);max-width:280px;min-width:0}.ds-cover{display:block;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--vl-line-soft,#e5e8e9);border-radius:var(--vl-r-md,5.6px);background:var(--vl-surface,#ffffff);transition:border-color var(--vl-dur-state,320ms) var(--vl-ease,cubic-bezier(0.37,0.56,0.28,1))}.ds-cover-art{display:block;width:100%;height:100%}.ds-copy{padding-top:16px}.ds-meta{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;color:var(--vl-muted,#6a6f73);font-family:var(--vl-font-mono,'IBM Plex Mono',ui-monospace,Menlo,monospace);font-size:var(--vl-text-xs,12px);line-height:1.5;font-variant-numeric:tabular-nums}.ds-latest{display:inline-flex;align-items:center;gap:6px;margin-left:3px;color:var(--vl-accent-ink,#3659b5);font-family:var(--vl-font-sans,'IBM Plex Sans','Noto Sans SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif);}.ds-latest::before{content:'';width:7px;height:7px;border-radius:var(--vl-r-dot,18%);background:var(--vl-accent,#3659b5);box-shadow:0 0 0 2px var(--vl-bg,#f4f5f5),0 0 0 3.25px var(--vl-accent-ink,#3659b5)}.ds-card h3{margin:8px 0 0;font-size:var(--vl-text-lg,18px);line-height:1.4;font-weight:500}.ds-card h3 a{color:inherit;text-decoration:none;text-underline-offset:.28em;text-decoration-thickness:1.5px;text-decoration-color:var(--vl-accent-ink,#3659b5)}.ds-desc{margin:8px 0 0;color:var(--vl-muted,#6a6f73);font-size:var(--vl-text-sm,13px);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ds-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 0}.ds-tags a{display:inline-block;padding:0 8px;border:1px solid var(--vl-line,#cdd1d3);border-radius:var(--vl-r-pill,7px);color:var(--vl-muted,#6a6f73);font-size:var(--vl-text-xs,12px);line-height:1.75;text-decoration:none;transition:color var(--vl-dur-state,320ms) var(--vl-ease,cubic-bezier(0.37,0.56,0.28,1)),border-color var(--vl-dur-state,320ms) var(--vl-ease,cubic-bezier(0.37,0.56,0.28,1))}.ds-tags a:hover{border-color:var(--vl-accent-ink,#3659b5);color:var(--vl-accent-ink,#3659b5)}.ds-card a:focus-visible{outline:2px solid var(--vl-accent-ink,#3659b5);outline-offset:3px;border-radius:var(--vl-r-xs,1.4px)}@media(hover:hover){.ds-card:hover .ds-cover{border-color:var(--vl-accent-ink,#3659b5)}.ds-card:hover h3 a{text-decoration-line:underline}}@media(max-width:600px){.ds-desc{-webkit-line-clamp:3}}"
     },
     {
       "name": "Project card",
       "kind": "card",
-      "refersTo": "cover",
-      "description": "Same open card with project title, description, category and destinations. The specimen has no invented identity icon.",
-      "html": "<article class=\"ds-card\"><a class=\"ds-cover\" href=\"#project\" tabindex=\"-1\" aria-hidden=\"true\"><svg viewBox=\"0 0 1600 900\" role=\"img\" aria-label=\"Geometric frame sample\"><rect width=\"1600\" height=\"900\" fill=\"#E1E6F4\"/><g fill=\"none\" stroke=\"#5267A9\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"400\" y=\"250\" width=\"800\" height=\"400\" rx=\"24\"/><path d=\"M800 250v400\"/><circle cx=\"600\" cy=\"450\" r=\"90\"/><circle cx=\"1000\" cy=\"450\" r=\"90\"/></g></svg></a><div class=\"ds-copy\"><h3 class=\"ds-project-title\"><a href=\"#project\">项目名称</a></h3><p class=\"ds-description\">项目用途与内容简介。</p><p class=\"ds-meta ds-category\">独立软件项目</p><div class=\"ds-links\"><a href=\"#project\">项目页 ↗</a><a href=\"https://github.com/SandyKidYao\">GitHub ↗</a></div></div></article>",
-      "css": ".ds-card{font-family:var(--font-body,\"Helvetica Neue\",\"PingFang SC\",\"Microsoft YaHei\",Arial,sans-serif);color:var(--ink,#20252c);max-width:360px;min-width:0}.ds-cover{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:var(--surface,#f0f3f7)}.ds-cover svg{display:block;width:100%;height:100%;transition:transform 300ms cubic-bezier(.2,.7,.2,1)}.ds-copy{padding-top:1rem}.ds-meta{margin:0;color:var(--muted,#606975);font-size:.75rem;line-height:1.65;font-variant-numeric:tabular-nums}.ds-card h3{margin:.4rem 0 0;font-weight:600;font-size:1.1rem;line-height:1.55;letter-spacing:-.025em}.ds-card a{color:inherit;text-decoration:none}.ds-card a:hover{color:var(--accent,#3659b5)}.ds-card a:focus-visible { outline:2px solid var(--accent,#3659b5); outline-offset:5px; border-radius:3px; }.ds-description{margin:.45rem 0 0;color:var(--muted,#606975);font-size:.85rem;line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}@media(hover:hover){.ds-card:hover .ds-cover svg{transform:scale(1.025)}}@media(prefers-reduced-motion:reduce){.ds-cover svg{transition:none}}@media(max-width:600px){.ds-card h3{font-size:1.15rem}.ds-description{-webkit-line-clamp:3}}.ds-card .ds-project-title{display:flex;align-items:center;gap:.55rem;min-height:1.9rem;font-size:1.2rem;margin-top:0}.ds-card .ds-category{margin-top:.7rem}.ds-links{display:flex;gap:1rem;margin-top:.7rem;font-size:.8rem}.ds-links a{text-decoration:underline;text-decoration-color:var(--rule,#e1e5ec)}.ds-links a:hover{text-decoration-color:var(--accent,#3659b5)}@media(pointer:coarse){.ds-links a{min-height:44px;display:inline-flex;align-items:center}}"
-    },
-    {
-      "name": "Scrollable article table",
-      "kind": "custom",
-      "refersTo": "table-heading",
-      "description": "Keyboard-focusable horizontal region keeps wide article tables readable.",
-      "html": "<div class=\"ds-table\" tabindex=\"0\" role=\"region\" aria-label=\"数据表格，可横向滚动\"><table><thead><tr><th>项目</th><th>说明</th><th>状态</th></tr></thead><tbody><tr><td>示例</td><td>内容保持可读宽度</td><td>完成</td></tr></tbody></table></div>",
-      "css": ".ds-table{font-family:var(--font-body,\"Helvetica Neue\",\"PingFang SC\",\"Microsoft YaHei\",Arial,sans-serif);color:var(--ink,#20252c);overflow-x:auto;max-width:100%;margin:1.8rem 0}.ds-table table{border-collapse:collapse;font-size:.82rem;line-height:1.7;width:100%;min-width:38rem}.ds-table th,.ds-table td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule,#e1e5ec);padding:.8rem .75rem;min-width:7rem}.ds-table th{background:var(--surface,#f0f3f7);font-weight:600}.ds-table:focus-visible { outline:2px solid var(--accent,#3659b5); outline-offset:5px; border-radius:3px; }"
-    },
-    {
-      "name": "Article code",
-      "kind": "custom",
-      "refersTo": "article-code",
-      "description": "Quiet inline code and horizontally scrolling code block.",
-      "html": "<div class=\"ds-prose\"><p>使用 <code>npm run build</code> 构建网站。</p><pre><code>npm run build</code></pre></div>",
-      "css": ".ds-prose{font-family:var(--font-body,\"Helvetica Neue\",\"PingFang SC\",\"Microsoft YaHei\",Arial,sans-serif);color:var(--ink,#20252c);font-size:1.03rem;line-height:1.95}.ds-prose code{font-family:var(--font-mono,\"SFMono-Regular\",Consolas,monospace);background:var(--surface,#f0f3f7);padding:.12rem .35rem;border-radius:4px;font-size:.87em}.ds-prose pre{max-width:100%;overflow-x:auto;padding:1.2rem;background:var(--surface,#f0f3f7);border-radius:12px;line-height:1.65}.ds-prose pre code{background:transparent;padding:0}@media(max-width:600px){.ds-prose{font-size:1rem}}"
+      "refersTo": "project-card",
+      "description": "Surface-filled card with a 1px line border and md radius: original icon beside the name (icon omitted here; no invented logo), muted description, mono category, outlined pill '项目页' button when a website exists, accent-underlined GitHub link.",
+      "html": "<article class=\"ds-project\"><h3 class=\"ds-project-title\"><a href=\"#\">项目名称</a></h3><p class=\"ds-project-desc\">项目用途与内容简介。</p><p class=\"ds-project-meta\">独立软件项目</p><div class=\"ds-project-links\"><a class=\"ds-website\" href=\"#\">项目页</a><a href=\"#\">GitHub</a></div></article>",
+      "css": ".ds-project{font-family:var(--vl-font-sans,'IBM Plex Sans','Noto Sans SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif);color:var(--vl-fg,#161718);max-width:520px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px;border:1px solid var(--vl-line,#cdd1d3);border-radius:var(--vl-r-md,5.6px);background:var(--vl-surface,#ffffff)}.ds-project-title{margin:0;display:flex;align-items:center;gap:12px;min-height:40px;font-size:var(--vl-text-lg,18px);line-height:1.4;font-weight:500}.ds-project-title a{color:inherit;text-decoration:none;text-underline-offset:.28em;text-decoration-thickness:1.5px}.ds-project-title a:hover{text-decoration:underline;text-decoration-color:var(--vl-accent-ink,#3659b5)}.ds-project-desc{margin:0;color:var(--vl-muted,#6a6f73);font-size:var(--vl-text-md,15px);line-height:1.6}.ds-project-meta{margin:0;color:var(--vl-muted,#6a6f73);font-family:var(--vl-font-mono,'IBM Plex Mono',ui-monospace,Menlo,monospace);font-size:var(--vl-text-xs,12px);line-height:1.5}.ds-project-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:auto;padding-top:8px;font-size:var(--vl-text-sm,13px)}.ds-project-links a{display:inline-flex;align-items:center;min-height:32px;color:inherit;text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1.5px;text-decoration-color:var(--vl-accent-ink,#3659b5)}.ds-project-links .ds-website{padding-inline:12px;border:1px solid var(--vl-fg,#161718);border-radius:var(--vl-r-pill,7px);text-decoration:none;transition:border-color var(--vl-dur-state,320ms) var(--vl-ease,cubic-bezier(0.37,0.56,0.28,1))}.ds-project-links .ds-website:hover{border-color:var(--vl-accent-ink,#3659b5)}.ds-project a:focus-visible{outline:2px solid var(--vl-accent-ink,#3659b5);outline-offset:3px;border-radius:var(--vl-r-xs,1.4px)}@media(max-width:680px){.ds-project{padding:16px}}@media(pointer:coarse){.ds-project-links a{min-height:44px}}"
     },
     {
       "name": "Tag filter",
-      "kind": "custom",
+      "kind": "chip",
       "refersTo": "tag-filter",
-      "description": "Underlined text filters with subtle inline counts and a shared baseline; URL-backed state.",
-      "html": "<div class=\"ds-tags\" role=\"group\" aria-label=\"按标签筛选文章\"><span>标签</span><button type=\"button\" aria-pressed=\"true\">全部 <small>4</small></button><button type=\"button\" aria-pressed=\"false\">软件工程 <small>4</small></button></div>",
-      "css": ".ds-tags{display:flex;align-items:baseline;flex-wrap:wrap;gap:1.6rem;border-bottom:1px solid var(--rule,#e1e5ec)}.ds-tags>span{font-size:.8rem;color:var(--muted,#606975)}.ds-tags button{position:relative;display:inline-flex;align-items:baseline;gap:.45rem;padding:.8rem .1rem;border:0;border-radius:0;background:transparent;color:var(--muted,#606975);font:inherit;font-size:.875rem;cursor:pointer}.ds-tags button small{font-size:.7rem}.ds-tags button[aria-pressed=\"true\"]{color:var(--ink,#20252c);font-weight:600}.ds-tags button[aria-pressed=\"true\"]::after{content:\"\";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent,#3659b5)}.ds-tags button:focus-visible{outline:2px solid var(--accent,#3659b5);outline-offset:5px}"
+      "description": "Text tab row on a soft baseline with a mono label; the active tag uses ink text and a 1.5px accent underline; counts in mono. State is URL-backed.",
+      "html": "<div class=\"ds-filters\"><span class=\"ds-filter-label\">标签</span><div class=\"ds-filter-bar\" role=\"group\" aria-label=\"按标签筛选文章\"><button class=\"ds-filter\" type=\"button\" aria-pressed=\"true\">全部 <span>12</span></button><button class=\"ds-filter\" type=\"button\" aria-pressed=\"false\">软件工程 <span>5</span></button><button class=\"ds-filter\" type=\"button\" aria-pressed=\"false\">AI <span>4</span></button></div></div>",
+      "css": ".ds-filters{font-family:var(--vl-font-sans,'IBM Plex Sans','Noto Sans SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif);color:var(--vl-fg,#161718);display:flex;align-items:baseline;gap:32px;border-bottom:1px solid var(--vl-line-soft,#e5e8e9)}.ds-filter-label{flex-shrink:0;color:var(--vl-muted,#6a6f73);font-family:var(--vl-font-mono,'IBM Plex Mono',ui-monospace,Menlo,monospace);font-size:var(--vl-text-xs,12px);padding-block:12px}.ds-filter-bar{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:24px;row-gap:4px}.ds-filter{position:relative;display:inline-flex;align-items:baseline;gap:6px;padding:12px 0;border:0;border-radius:0;background:transparent;color:var(--vl-muted,#6a6f73);font:inherit;font-size:var(--vl-text-sm,13px);line-height:1.6;cursor:pointer;transition:color var(--vl-dur-state,320ms) var(--vl-ease,cubic-bezier(0.37,0.56,0.28,1))}.ds-filter:hover{color:var(--vl-fg,#161718)}.ds-filter::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:transparent;transition:background-color var(--vl-dur-state,320ms) var(--vl-ease,cubic-bezier(0.37,0.56,0.28,1))}.ds-filter[aria-pressed='true']{color:var(--vl-fg,#161718)}.ds-filter[aria-pressed='true']::after{background:var(--vl-accent-ink,#3659b5)}.ds-filter span{color:var(--vl-muted,#6a6f73);font-family:var(--vl-font-mono,'IBM Plex Mono',ui-monospace,Menlo,monospace);font-size:var(--vl-text-xs,12px);font-variant-numeric:tabular-nums}.ds-filter:focus-visible{outline:2px solid var(--vl-accent-ink,#3659b5);outline-offset:3px;border-radius:var(--vl-r-xs,1.4px)}@media(max-width:600px){.ds-filters{gap:16px}.ds-filter-bar{column-gap:16px}}@media(pointer:coarse){.ds-filter{min-height:44px;align-items:center}}"
+    },
+    {
+      "name": "Section heading with more link",
+      "kind": "custom",
+      "refersTo": "card-title",
+      "description": "Homepage section title (22px medium) with a muted total count and a muted arrow link to the full archive that turns ink with an accent underline on hover.",
+      "html": "<div class=\"ds-section-heading\"><div class=\"ds-section-title\"><h2>最近的文章</h2><span class=\"ds-count\">共 12 篇</span></div><a class=\"ds-more\" href=\"#\">全部文章<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4.5 12 H19\"/><path d=\"M13.5 6.5 L18.51 11.51 Q19 12 18.51 12.49 L13.5 17.5\"/></svg></a></div>",
+      "css": ".ds-section-heading{font-family:var(--vl-font-sans,'IBM Plex Sans','Noto Sans SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif);color:var(--vl-fg,#161718);display:flex;justify-content:space-between;align-items:baseline;gap:16px}.ds-section-title{display:flex;align-items:baseline;gap:12px}.ds-section-title h2{margin:0;font-size:var(--vl-text-xl,22px);line-height:1.35;font-weight:500}.ds-count{color:var(--vl-muted,#6a6f73);font-size:var(--vl-text-sm,13px);font-variant-numeric:tabular-nums}.ds-more{flex-shrink:0;display:inline-flex;align-items:center;gap:4px;color:var(--vl-muted,#6a6f73);font-size:var(--vl-text-sm,13px);text-decoration:none;text-underline-offset:.28em;text-decoration-thickness:1.5px;transition:color var(--vl-dur-state,320ms) var(--vl-ease,cubic-bezier(0.37,0.56,0.28,1))}.ds-more:hover{color:var(--vl-fg,#161718);text-decoration:underline;text-decoration-color:var(--vl-accent-ink,#3659b5)}.ds-more:focus-visible{outline:2px solid var(--vl-accent-ink,#3659b5);outline-offset:3px;border-radius:var(--vl-r-xs,1.4px)}.ds-more svg{display:block}@media(pointer:coarse){.ds-more{min-height:44px}}"
+    },
+    {
+      "name": "Reading surface",
+      "kind": "custom",
+      "refersTo": "article-code",
+      "description": "Article prose at 18px / 1.9 (16px on mobile): ink links with accent underlines, tonal inline code, bordered code blocks, line-ruled blockquotes, quiet table headers in a focusable scroll region.",
+      "html": "<div class=\"ds-prose\"><p>使用 <code>npm run build</code> 构建网站，详见<a href=\"#\">说明文档</a>。</p><blockquote><p>界面是灰色的线和留白。</p></blockquote><pre><code>npm run skvl:sync</code></pre><div class=\"ds-table\" tabindex=\"0\" role=\"region\" aria-label=\"数据表格，可横向滚动\"><table><thead><tr><th>项目</th><th>说明</th></tr></thead><tbody><tr><td>示例</td><td>内容保持可读宽度</td></tr></tbody></table></div></div>",
+      "css": ".ds-prose{font-family:var(--vl-font-sans,'IBM Plex Sans','Noto Sans SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif);color:var(--vl-fg,#161718);max-width:var(--vl-prose-max,680px);font-size:var(--vl-text-lg,18px);line-height:1.9;overflow-wrap:break-word}.ds-prose>*{margin:0}.ds-prose>*+*{margin-top:1.2em}.ds-prose a{color:var(--vl-fg,#161718);text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1.5px;text-decoration-color:var(--vl-accent-ink,#3659b5)}.ds-prose a:hover{color:var(--vl-accent-ink,#3659b5)}.ds-prose code{font-family:var(--vl-font-mono,'IBM Plex Mono',ui-monospace,Menlo,monospace);background:var(--vl-line-soft,#e5e8e9);padding:.1em .35em;border-radius:var(--vl-r-xs,1.4px);font-size:.86em}.ds-prose pre{max-width:100%;overflow-x:auto;padding:16px 24px;background:var(--vl-surface,#ffffff);border:1px solid var(--vl-line-soft,#e5e8e9);border-radius:var(--vl-r-md,5.6px);font-size:var(--vl-text-sm,13px);line-height:1.7}.ds-prose pre code{background:transparent;padding:0;font-size:inherit}.ds-prose blockquote{margin-inline:0;border-left:1.5px solid var(--vl-line,#cdd1d3);padding-left:24px;color:var(--vl-muted,#6a6f73)}.ds-table{overflow-x:auto;max-width:100%}.ds-table table{border-collapse:collapse;font-size:var(--vl-text-sm,13px);line-height:1.6;width:100%;min-width:38rem;font-variant-numeric:tabular-nums}.ds-table th,.ds-table td{text-align:left;vertical-align:top;border-bottom:1px solid var(--vl-line-soft,#e5e8e9);padding:12px;min-width:7rem}.ds-table th{color:var(--vl-muted,#6a6f73);font-size:var(--vl-text-xs,12px);font-weight:500;border-bottom-color:var(--vl-line,#cdd1d3)}.ds-prose a:focus-visible{outline:2px solid var(--vl-accent-ink,#3659b5);outline-offset:3px;border-radius:var(--vl-r-xs,1.4px)}.ds-table:focus-visible{outline:2px solid var(--vl-accent-ink,#3659b5);outline-offset:3px;border-radius:var(--vl-r-xs,1.4px)}@media(max-width:600px){.ds-prose{font-size:16px}}"
+    },
+    {
+      "name": "Footer",
+      "kind": "nav",
+      "refersTo": "card-meta",
+      "description": "Mono 12px muted footer below a full-width soft rule: copyright with the kaomoji, and links to 设计语言 (/skvl/, the SKVL-1 spec page), GitHub and RSS.",
+      "html": "<footer class=\"ds-footer\"><span>© 2026 · ᕕ( ᐛ )ᕗ SK</span><nav aria-label=\"页脚导航\"><a href=\"/skvl/\">设计语言</a><a href=\"#\">GitHub</a><a href=\"#\">RSS</a></nav></footer>",
+      "css": ".ds-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:24px 32px;color:var(--vl-muted,#6a6f73);font-family:var(--vl-font-mono,'IBM Plex Mono',ui-monospace,Menlo,monospace);font-size:var(--vl-text-xs,12px)}.ds-footer::before{content:'';flex-basis:100%;height:1px;background:var(--vl-line-soft,#e5e8e9);margin-bottom:8px}.ds-footer nav{display:flex;gap:24px}.ds-footer a{color:inherit;text-decoration:none}.ds-footer a:hover{color:var(--vl-fg,#161718)}.ds-footer a:focus-visible{outline:2px solid var(--vl-accent-ink,#3659b5);outline-offset:3px;border-radius:var(--vl-r-xs,1.4px)}@media(pointer:coarse){.ds-footer nav a{min-height:44px;display:inline-flex;align-items:center}}"
+    },
+    {
+      "name": "Cover and Icon",
+      "kind": "custom",
+      "refersTo": "article-cover",
+      "description": "Cover.astro inlines local /covers/*.svg so fills read var(--vl-*, light fallback) and follow the theme: surface ground, ink primary lines, muted supporting lines, exactly one accent point; other images fall back to <img>. Icon.astro inlines SKVL-1 24-grid icons (1.5px stroke, currentColor, at most one accent point); never reference them through <img>.",
+      "html": "<div class=\"ds-specimen\"><div class=\"ds-frame\"><svg class=\"ds-cover-art\" viewBox=\"0 0 1600 900\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><rect width=\"1600\" height=\"900\" style=\"fill:var(--vl-surface, #ffffff)\"/><g fill=\"none\" style=\"stroke:var(--vl-fg, #161718)\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"610\" y=\"260\" width=\"380\" height=\"380\" rx=\"66.5\"/><circle cx=\"800\" cy=\"450\" r=\"80\"/><rect x=\"778\" y=\"428\" width=\"44\" height=\"44\" rx=\"7.7\" style=\"fill:var(--vl-accent, #3659b5);stroke:none\"/></g></svg></div><div class=\"ds-icons\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12.5\" rx=\"1.4\"/><path d=\"M8.5 20.5 H15.5 M12 16.5 V20.5\"/></svg><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5 V4.5 M12 19.5 V21.5 M2.5 12 H4.5 M19.5 12 H21.5 M5.3 5.3 L6.7 6.7 M17.3 17.3 L18.7 18.7 M5.3 18.7 L6.7 17.3 M17.3 6.7 L18.7 5.3\"/></svg><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M20 14.2 A8.5 8.5 0 1 1 9.8 4 A6.6 6.6 0 0 0 20 14.2 Z\"/></svg><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" class=\"ds-icon\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4.5 12 H19\"/><path d=\"M13.5 6.5 L18.51 11.51 Q19 12 18.51 12.49 L13.5 17.5\"/></svg></div></div>",
+      "css": ".ds-specimen{display:flex;flex-direction:column;gap:16px;max-width:360px;color:var(--vl-fg,#161718)}.ds-frame{aspect-ratio:16/9;overflow:hidden;border:1px solid var(--vl-line-soft,#e5e8e9);border-radius:var(--vl-r-md,5.6px);background:var(--vl-surface,#ffffff)}.ds-cover-art{display:block;width:100%;height:100%}.ds-icons{display:flex;gap:16px;color:var(--vl-muted,#6a6f73)}.ds-icon{display:block;flex-shrink:0}"
     }
   ],
   "narrative": {
-    "northStar": "The Illustrated Notebook",
-    "overview": "A clear illustrated notebook for Chinese writing and independent software projects. Article covers use subject-specific geometry. Project cards use original icons when available. Both sections use system sans typography and share their layout across light and dark themes.\n\nCool near-white and blue emphasis become charcoal and pale green in dark mode. Both themes preserve the same composition and cover artwork. Blog and project sections follow one another vertically, with no personal introduction or personal/professional browsing modes.",
+    "northStar": "Lines plus one point (黑白灰的线，加一个有颜色的点)",
+    "overview": "The site uses SKVL-1 (SandyKid Visual Language, generation 1). Gray lines and whitespace build every surface; color gathers into a single point on whatever matters most right now. One language serves the site and the author's other projects, and each project sets only two parameters: radius and accent. This site uses the `sandykid` preset: radius 35, accent `#3659b5` (the site's original blue), split-complementary secondaries.\n\nSource of truth. The spec page and generator live in `playground/experiments/visual-language/` (`spec/index.html`, `kit/vl.js`, `kit/build.mjs`, `kit/presets.json`). `npm run skvl:sync` regenerates `src/skvl/` (`tokens.css`, `tokens.json`, `AI-RULES.md`, `icons/`, `glyphs/`, `spec.html`) and `public/skvl/` (spec script and fonts). Never edit generated files by hand: change the preset in the playground kit, re-sync and commit the output, because CI cannot reach the playground. The spec page is served at `/skvl/` and linked from the footer as “设计语言”.",
     "keyCharacteristics": [
-      "Shared layout across light and dark themes.",
-      "Subject-specific geometric line covers with exact proportions and symmetry.",
-      "System sans typography and open, flat article cards.",
-      "Project cards use an original icon beside the name when available and text alone otherwise."
+      "Lines plus one point. Gray structure, one accent point on what matters most now.",
+      "One language, two knobs. Radius and accent are the only per-project parameters; everything else is derived.",
+      "Shape before color. State and hierarchy read from shape, line style and position first; the page still works without color.",
+      "Move only for change. Motion expresses state changes, never decoration.",
+      "Light and dark themes share one layout. Covers and icons are inlined so they follow the theme."
     ],
     "rules": [
       {
-        "name": "The Same Artwork Rule",
-        "body": "Both themes use the same cover asset without inversion or CSS filters.",
+        "name": "The One Point Rule",
+        "body": "A view has one accent focus, unless several items share the same state (for example two running loops).",
         "section": "colors"
       }
     ],
     "dos": [
-      "Do keep blog and projects in vertically arranged sections.",
-      "Do default new article covers to the geometric line system after reading the article.",
-      "Do look for the original project icon and place it beside the name. Use a text-only card for a project without an original icon.",
-      "Do use the same cover artwork in both themes.",
-      "Do preserve readable article width and horizontally scrollable tables.",
-      "Do preserve system/light/dark selection, remembered preference, visible keyboard focus and reduced-motion support."
+      "Do use `--vl-*` tokens for every color and duration, and for sizes wherever a token exists.",
+      "Do regenerate `src/skvl/` with `npm run skvl:sync` and covers with `design/cover-systems/skvl-covers.mjs` instead of editing their output.",
+      "Do keep blog and projects stacked vertically, at most four of each on the homepage.",
+      "Do give every cover exactly one accent point with a real meaning.",
+      "Do keep keyboard focus visible, the skip link, and reduced-motion support."
     ],
     "donts": [
-      "Don't split the homepage into blog-left/project-right columns.",
-      "Don't place project icons, invented logos, text or fabricated interfaces inside geometric covers.",
-      "Don't introduce paper-relief artwork unless the user requests that alternative.",
-      "Don't add personal introductions or personal/professional browsing modes.",
-      "Don't use theme inversion filters, shadows or gradients on geometric covers."
+      "Don't use the accent for backgrounds, large areas, body or heading text.",
+      "Don't add shadows for depth, gradients, emoji icons or decorative motion.",
+      "Don't split the homepage into columns or add a personal introduction.",
+      "Don't put project icons, logos or text inside covers.",
+      "Don't add Google Fonts or reference SKVL-1 icons through `<img>`."
     ]
   }
 }

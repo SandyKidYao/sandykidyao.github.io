@@ -1,227 +1,307 @@
 ---
 name: "SandyKid"
-description: "A clear illustrated notebook of writing and independent software projects."
+description: "SKVL-1: gray lines with one colored point, for writing and independent software projects."
 colors:
-  paper: "#fafbfc"
-  ink: "#20252c"
-  muted: "#606975"
+  bg: "#f4f5f5"
+  surface: "#ffffff"
+  fg: "#161718"
+  muted: "#6a6f73"
+  line: "#cdd1d3"
+  line-soft: "#e5e8e9"
   accent: "#3659b5"
-  rule: "#e1e5ec"
-  surface: "#f0f3f7"
-  selection: "#d9e2ff"
-  dark-paper: "#111517"
-  dark-ink: "#f0f4ee"
-  dark-muted: "#abb5ae"
-  dark-accent: "#c5ec90"
-  dark-rule: "#343d36"
-  dark-surface: "#1c2420"
-  dark-selection: "#38543b"
-  cover-blue-bg: "#E1E6F4"
-  cover-blue-line: "#5267A9"
-  cover-green-bg: "#E1EAE5"
-  cover-green-line: "#567A6D"
-  cover-purple-bg: "#EAE5F1"
-  cover-purple-line: "#7C689B"
-  cover-sand-bg: "#ECE8DF"
-  cover-sand-line: "#8A6F54"
-  cover-peach-bg: "#EEE5DD"
-  cover-peach-line: "#9A7257"
+  accent-ink: "#3659b5"
+  second: "#bc671c"
+  second-ink: "#a75500"
+  third: "#7e8901"
+  third-ink: "#6c7600"
+  danger: "#d7372b"
+  danger-ink: "#b8291f"
+  dark-bg: "#111213"
+  dark-surface: "#191b1c"
+  dark-fg: "#e9ebec"
+  dark-muted: "#959b9f"
+  dark-line: "#3a3e41"
+  dark-line-soft: "#25282a"
+  dark-accent: "#658dee"
+  dark-accent-ink: "#95b6ff"
+  dark-second: "#d07934"
+  dark-second-ink: "#f99e5c"
+  dark-third: "#8f9b26"
+  dark-third-ink: "#b4c253"
+  dark-danger: "#ff6b5e"
+  dark-danger-ink: "#ff8a80"
 typography:
   display:
-    fontFamily: "'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif"
-    fontSize: "clamp(1.9rem, 3.8vw, 3.05rem)"
-    fontWeight: 650
-    lineHeight: 1.35
-    letterSpacing: "-.035em"
+    fontFamily: "'IBM Plex Sans', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+    fontSize: "40px"
+    fontWeight: 500
+    lineHeight: 1.2
   headline:
-    fontFamily: "'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 650
+    fontFamily: "'IBM Plex Sans', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+    fontSize: "28px"
+    fontWeight: 500
+    lineHeight: 1.3
+  section:
+    fontFamily: "'IBM Plex Sans', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+    fontSize: "22px"
+    fontWeight: 500
     lineHeight: 1.35
-    letterSpacing: "-.025em"
   title:
-    fontFamily: "'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif"
-    fontSize: "1.1rem"
-    fontWeight: 600
-    lineHeight: 1.55
-    letterSpacing: "-.025em"
+    fontFamily: "'IBM Plex Sans', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+    fontSize: "18px"
+    fontWeight: 500
+    lineHeight: 1.4
   body:
-    fontFamily: "'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif"
-    fontSize: "16px"
-    lineHeight: 1.65
+    fontFamily: "'IBM Plex Sans', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.7
   article:
-    fontFamily: "'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif"
-    fontSize: "1.03rem"
-    lineHeight: 1.95
+    fontFamily: "'IBM Plex Sans', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: 1.9
+  small:
+    fontFamily: "'IBM Plex Sans', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.6
+  caption:
+    fontFamily: "'IBM Plex Sans', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: 1.75
   label:
-    fontFamily: "'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif"
-    fontSize: ".75rem"
-    lineHeight: 1.65
+    fontFamily: "'IBM Plex Mono', ui-monospace, Menlo, monospace"
+    fontSize: "12px"
+    fontWeight: 400
+    lineHeight: 1.5
   code:
-    fontFamily: "'SFMono-Regular', Consolas, monospace"
-    fontSize: ".87em"
+    fontFamily: "'IBM Plex Mono', ui-monospace, Menlo, monospace"
+    fontSize: ".86em"
+    fontWeight: 400
 rounded:
-  inline-code: "4px"
-  icon: "6px"
-  control: "8px"
-  code-block: "12px"
-  cover: "14px"
+  xs: "1.4px"
+  sm: "2.8px"
+  md: "5.6px"
+  pill: "7px"
+  dot: "18%"
 spacing:
-  copy-top: "1rem"
-  card-gap: "1.5rem"
-  project-column: "1.75rem"
-  mobile-card-gap: "2rem"
-  project-row: "2.5rem"
-  gutter: "clamp(1.25rem, 4vw, 3rem)"
+  space-1: "4px"
+  space-2: "8px"
+  space-3: "12px"
+  space-4: "16px"
+  space-5: "24px"
+  space-6: "32px"
+  space-7: "48px"
+  space-8: "64px"
+  gutter: "clamp(16px, 4vw, 48px)"
 components:
   theme-button:
     backgroundColor: "transparent"
     textColor: "{colors.muted}"
-    rounded: "10px"
-    width: "40px"
-    height: "40px"
-  tag-filter:
-    backgroundColor: "transparent"
+    rounded: "{rounded.sm}"
+    width: "36px"
+    height: "36px"
+  theme-button-hover:
+    textColor: "{colors.fg}"
+  nav-link:
     textColor: "{colors.muted}"
-    padding: ".8rem .1rem"
-  cover:
+    typography: "{typography.small}"
+  nav-link-active:
+    textColor: "{colors.fg}"
+  article-cover:
     backgroundColor: "{colors.surface}"
-    rounded: "{rounded.cover}"
+    rounded: "{rounded.md}"
     width: "100%"
-  card-title:
-    textColor: "{colors.ink}"
-    typography: "{typography.title}"
   card-meta:
     textColor: "{colors.muted}"
     typography: "{typography.label}"
+  card-title:
+    textColor: "{colors.fg}"
+    typography: "{typography.title}"
+  latest-mark:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.accent-ink}"
+    rounded: "{rounded.dot}"
+    width: "7px"
+    height: "7px"
+  tag:
+    backgroundColor: "transparent"
+    textColor: "{colors.muted}"
+    rounded: "{rounded.pill}"
+    padding: "0 {spacing.space-2}"
+    typography: "{typography.caption}"
+  tag-hover:
+    textColor: "{colors.accent-ink}"
+  project-card:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.space-5}"
+  project-description:
+    textColor: "{colors.muted}"
+    typography: "{typography.body}"
+  project-website:
+    backgroundColor: "transparent"
+    textColor: "{colors.fg}"
+    rounded: "{rounded.pill}"
+    padding: "0 {spacing.space-3}"
+  tag-filter:
+    backgroundColor: "transparent"
+    textColor: "{colors.muted}"
+    padding: "{spacing.space-3} 0"
+    typography: "{typography.small}"
+  tag-filter-active:
+    textColor: "{colors.fg}"
   article-code:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.inline-code}"
-    padding: ".12rem .35rem"
+    backgroundColor: "{colors.line-soft}"
+    rounded: "{rounded.xs}"
+    padding: ".1em .35em"
     typography: "{typography.code}"
-  table-heading:
+  code-block:
     backgroundColor: "{colors.surface}"
-    padding: ".8rem .75rem"
+    rounded: "{rounded.md}"
+    padding: "{spacing.space-4} {spacing.space-5}"
+  table-heading:
+    textColor: "{colors.muted}"
+    padding: "{spacing.space-3}"
+    typography: "{typography.caption}"
 ---
 
 # Design System: SandyKid
 
 ## Overview
 
-**Creative North Star: "The Illustrated Notebook"**
+**Creative North Star: "Lines plus one point" (黑白灰的线，加一个有颜色的点)**
 
-A clear illustrated notebook for Chinese writing and independent software projects. Article covers use subject-specific geometry. Project cards use original icons when available. Both sections use system sans typography and share their layout across light and dark themes.
+The site uses **SKVL-1** (SandyKid Visual Language, generation 1). Gray lines and whitespace build every surface; color gathers into a single point on whatever matters most right now. One language serves the site and the author's other projects, and each project sets only two parameters: radius and accent. This site uses the `sandykid` preset: radius 35, accent `#3659b5` (the site's original blue), split-complementary secondaries.
 
-Cool near-white and blue emphasis become charcoal and pale green in dark mode. Both themes preserve the same composition and cover artwork. Blog and project sections follow one another vertically, with no personal introduction or personal/professional browsing modes.
+**Source of truth.** The spec page and generator live in `playground/experiments/visual-language/` (`spec/index.html`, `kit/vl.js`, `kit/build.mjs`, `kit/presets.json`). `npm run skvl:sync` regenerates `src/skvl/` (`tokens.css`, `tokens.json`, `AI-RULES.md`, `icons/`, `glyphs/`, `spec.html`) and `public/skvl/` (spec script and fonts). **Never edit generated files by hand**: change the preset in the playground kit, re-sync and commit the output, because CI cannot reach the playground. The spec page is served at `/skvl/` and linked from the footer as “设计语言”.
 
 **Key Characteristics:**
-- Shared layout across light and dark themes.
-- Subject-specific geometric line covers with exact proportions and symmetry.
-- System sans typography and open, flat article cards.
-- Project cards use an original icon beside the name when available and text alone otherwise.
+- **Lines plus one point.** Gray structure, one accent point on what matters most now.
+- **One language, two knobs.** Radius and accent are the only per-project parameters; everything else is derived.
+- **Shape before color.** State and hierarchy read from shape, line style and position first; the page still works without color.
+- **Move only for change.** Motion expresses state changes, never decoration.
+- Light and dark themes share one layout. Covers and icons are inlined so they follow the theme.
 
 ## Colors
 
-The frontmatter records the implemented CSS palette and the approved cover-system palette. CSS custom properties in `src/styles/global.css` remain the implementation source; dark-prefixed tokens describe their dark-mode values.
+The frontmatter records the generated tokens. In code every color is a `--vl-*` variable from `src/skvl/tokens.css`; `dark-*` keys are the dark-theme values of the same variables. Each color has a mark value (fills and points) and an `-ink` value (text and thin lines), adjusted so text keeps at least 4.5:1 contrast in both themes.
 
 ### Primary
 
-- **Blue emphasis** (`accent`): wordmark punctuation, headline emphasis, interactive hover, active navigation, article links and keyboard focus in light mode.
-- **Pale green emphasis** (`dark-accent`): the same interactive roles in dark mode.
+- **Accent** (`accent`, text and lines use `accent-ink`): only points, thin lines and underlines. The wordmark dot, the "最新" mark on the newest post, active navigation and tag underlines, link underlines, hover borders, keyboard focus and the single point in each cover. Small labels and hover states (the "最新" label, tag hover, prose link hover) may use `accent-ink` as text color. Never a background, never body or heading text, at most about 5% of a screen.
+
+### Secondary
+
+- **Second / third**: derived from the accent by the split-complementary rule. Reserved for secondary states (waiting) and chart references; currently unused on the site.
+- **Danger**: errors only. If an accent is within 40° of the danger hue, the kit switches danger to ink so failure never looks like the accent.
 
 ### Neutral
 
-- **Cool paper / charcoal** (`paper`, `dark-paper`): page backgrounds and native theme control.
-- **Ink / pale ink** (`ink`, `dark-ink`): primary text.
-- **Slate / sage gray** (`muted`, `dark-muted`): dates, descriptions and supporting navigation.
-- **Fine rule** (`rule`, `dark-rule`): structural separators, table rules and control borders.
-- **Quiet surface** (`surface`, `dark-surface`): code, table headings and cover placeholders.
-- **Selection wash** (`selection`, `dark-selection`): selected text.
-- **Cover pairs**: blue, green, purple, sand and peach each pair one light background with one darker line color. Keep a topic series within its established pair.
+- **Bg / surface**: page ground and raised surfaces (project cards, cover grounds, code blocks), with a slight cool bias. Dark values are tuned separately, not inverted.
+- **Fg / muted**: primary text and lines; secondary text, dates and supporting lines.
+- **Line / line-soft**: control borders and card frames; separators, table rules and cover frames.
+- Selection uses the accent at 22% over the page.
 
-**The Same Artwork Rule.** Both themes use the same cover asset without inversion or CSS filters.
+**The One Point Rule.** A view has one accent focus, unless several items share the same state (for example two running loops).
 
 ## Typography
 
-**Display and Body Font:** Helvetica Neue, PingFang SC, Microsoft YaHei, Arial, sans-serif. This deliberate system sans choice matches the user-approved prototype.
+**Sans:** IBM Plex Sans for Latin and digits, self-hosted through `@fontsource` (latin, 400 and 500). Chinese uses the system: Noto Sans SC / Noto Sans CJK SC / Source Han Sans SC (the same typeface) when installed, then PingFang SC, then Microsoft YaHei. A self-hosted Chinese font was tried and rejected: the chunked build added 103 KB of render-blocking CSS (gzip) and the single-file build 1.1 MB per weight. No Google Fonts, which are unreliable in mainland China.
 
-**Label/Mono Font:** SFMono-Regular, Consolas, monospace for article code.
+**Mono:** IBM Plex Mono for dates, counts in labels, footer, code and IDs.
 
-The hierarchy uses size, weight and spacing rather than an ornamental display face. Chinese and Latin content share one rhythm. Headings balance their text and tighten tracking.
+Weights are 400 and 500 only. Chinese and Latin are separated by a space. Digits that align use tabular numerals.
 
 ### Hierarchy
 
-- **Display:** frontmatter display role for the homepage. Archive headings use `clamp(2rem, 4vw, 2.8rem)`; article titles use `clamp(1.9rem, 4vw, 2.75rem)` with line-height (1.3).
-- **Headline:** frontmatter headline role for section headings; mobile section headings reduce to (1.35rem).
-- **Title:** frontmatter title role for article cards, with (1.15rem) on mobile. Project titles use (1.25rem).
-- **Body:** frontmatter body role for shared interface text; article prose uses the article role and becomes (1rem) on mobile.
-- **Label:** frontmatter label role for dates and categories; dates use tabular numerals. Descriptions use (.85rem), line-height (1.75), with two-line clamping on desktop and three lines on mobile.
+- **Display** (40px): article titles; 28px on mobile.
+- **Headline** (28px): archive and project page headings.
+- **Section** (22px): homepage section headings and prose `h2`.
+- **Title** (18px): card titles, project names and prose `h3`.
+- **Body** (15px / 1.7): interface text and project descriptions.
+- **Article** (18px / 1.9): article prose, the one exception to the UI scale; 16px at ≤600px.
+- **Small** (13px): navigation, card descriptions, tables, section counts.
+- **Caption** (12px sans): tags; table headings use it at weight 500.
+- **Label** (12px mono): dates, filter label, footer, filter counts.
+- **Code** (mono, .86em of the surrounding text): inline code and code blocks.
 
 ## Layout
 
-The main container is centered with a maximum outer width of (74rem), including a responsive gutter (`clamp(1.25rem, 4vw, 3rem)`). Article content has a readable inner measure of (47rem), with the same gutters outside it.
-
-The homepage has no introductory hero copy and shows at most four articles and four projects. Article cards use four columns on the homepage and three on the blog archive, then two up to (1000px) and one up to (600px). The homepage project section and project archive use two columns, then one up to (680px). The project section follows the blog section across a full-width fine rule.
-
-The header is a compact wordmark, navigation and an icon-only theme button. It has a minimum height of (100px), reducing to (82px) with wrapping and vertical padding on mobile. The header GitHub shortcut is hidden on mobile. Coarse-pointer navigation, project links and theme selection receive a minimum (44px) target height.
-
-Article tables keep a minimum width of (38rem) inside focusable, labelled horizontal scroll regions. Code blocks scroll horizontally as needed; neither should force the page wider than the viewport.
+- Content max width 1120px (`--vl-content-max`); article measure 680px (`--vl-prose-max`); gutters `clamp(16px, 4vw, 48px)`.
+- Homepage: no introductory hero text, at most four articles then at most four projects, each section with a total count and an arrow link to the full archive. Blog above projects, separated by a full-width soft rule.
+- Article cards: four columns on the homepage, three on the archive, two up to 1000px, one up to 600px. Projects: two columns, one up to 680px.
+- Header: 80px (64px with wrapping on mobile) with wordmark, navigation and theme button; the GitHub shortcut hides on mobile. Coarse pointers get 44px targets.
+- Tables scroll horizontally inside labelled focusable regions; code blocks scroll; nothing forces the page wider than the viewport.
+- Sizes use tokens wherever one exists. Component-specific dimensions set locally: header heights, project icon 40px, "最新" point 7px, 44px coarse targets, mobile prose 16px, table min widths.
 
 ## Elevation & Depth
 
-The interface uses no box shadows. Article cards sit directly on the page. Borders separate sections and frame the project cards. Quiet surface fills distinguish project cards, code, table headings and the theme button.
+No shadows for depth. Hierarchy comes from 1px borders, `bg` versus `surface`, and whitespace. The only `box-shadow` is the spread ring around the "最新" point, which draws a shape (the SKVL-1 "running" ring), not elevation. Borders, which the component tokens above leave out, are: covers and code blocks `line-soft`; project cards, tags and the theme button `line`; the project-page button `fg`. Hover turns the cover frame, tags and the project-page button `accent-ink`; active navigation and tag filters get a 1.5px `accent-ink` underline.
 
 ## Shapes
 
-Article covers share a (16:9) aspect ratio and the frontmatter cover radius. Article cards sit directly on the page. Project cards use a fine border, quiet surface fill and (14px) radius. Original project icons are (40px) square beside the title with an (8px) radius. Article images use the control radius; the theme button has a (10px) radius; code blocks use the code-block radius.
-
-Default cover assets are self-contained SVGs on a (1600 × 900) canvas, with (6-unit) rounded strokes and joins. Center the subject, use exact symmetry or equal repeated frames, keep the subject around (55–65%) of the width and leave at least (12%) outer space. Use one main relationship and no more than three supporting elements. Geometry must express the actual article or project.
-
-The retained paper-relief alternative is only used on explicit request: three to five matte paper layers, fixed overhead composition and restrained contact shadows. Its instructions and provenance workflow remain in `design/cover-systems/prompts/paper-relief.md`; the default remains `design/cover-systems/prompts/geometric-line.md`.
+- Radius follows the knob (35): covers, code blocks and project cards `rounded.md`; tags and project-page buttons `rounded.pill`; theme button, inputs and article images `rounded.sm`; inline code `rounded.xs`; status points `rounded.dot`.
+- Lines: borders 1px; icons, underlines and blockquote rules 1.5px; running nodes 1.75px. Solid lines mean something exists; dashed lines mean it has not happened yet.
+- Original project icons keep their own shapes (40px, `rounded.sm`).
+- **Covers:** generated by `design/cover-systems/skvl-covers.mjs` (rules in `design/cover-systems/prompts/geometric-line.md`). 1600×900, surface ground, 6-unit ink primary lines, muted supporting lines and exactly one accent point placed where it means something (the protected core, the step in progress, the present moment). Structural corners use radius × half the shorter side; circles and LEGO bricks keep fixed geometry. Colors are `var(--vl-*, light fallback)` so inlined covers follow the theme; social PNGs use the light values.
 
 ## Components
 
-### Illustrated content cards
+### Wordmark and navigation
 
-A quiet open card: a clipped cover, one space step before the copy, muted date, linked title and short description. The redundant cover link is removed from the tab order and accessibility tree; the title provides the accessible link. On hover-capable devices, hovering a card scales its image to (1.025) over (300ms), using `cubic-bezier(.2,.7,.2,1)` inside the clipped image frame. Reduced motion removes the transition and restores automatic scrolling.
-
-### Project cards
-
-Start with the project name and its original icon when available. Follow with the description, category, project-page button where available, and underlined GitHub link. Konbini retains both its independent project-page link and GitHub repository link.
-
-### Navigation
-
-Text links in a horizontal row, using (.875rem) desktop type and (.82rem) on mobile. Active links use accent color with a fine underline; hovered links use accent color. The wordmark preserves `ᕕ( ᐛ )ᕗ` beside SandyKid, separated by (.65rem); the emoticon keeps normal tracking. The wordmark uses (1.45rem), weight (750), and tight tracking, reducing to (1.2rem) on mobile.
+`ᕕ( ᐛ )ᕗ` in muted color, then `SandyKid` with the accent dot. Navigation links are muted; the current page uses ink text and a 1.5px accent underline.
 
 ### Theme button
 
-A single native icon button with a fine rule border, current-color monitor/sun/moon SVGs and an accessible action label. Cycle between system, the theme opposite to the operating system, and the remaining explicit theme. The first click from system visibly changes the page. The target is (40px) square, increasing to (44px) on coarse pointers. Default to system; remember a valid manual preference in local storage under `sk-theme`, and support returning to system. System mode follows live operating-system changes; stored preferences synchronize across tabs. Theme choice changes colors without changing layout or artwork.
+SKVL-1 `monitor` / `sun` / `moon` icons in a bordered 36px square (44px on coarse pointers). Cycles system → opposite of the OS → remaining theme; remembers `sk-theme`; follows live OS changes and syncs across tabs. Changes colors, never layout.
 
-### Tag filters
+### Article card
 
-The blog archive builds its filter choices and counts from actual post tags. The filter is a quiet text navigation row on a shared fine baseline: muted label, unboxed native buttons and small inline counts. Buttons wrap at narrow widths; the active tag uses ink text and a two-pixel accent underline. Result counts remain available in a screen-reader status region without a repeated visible status line. Article cards and reading-page metadata link to the archive's `?tag=` URL. Filtering hides empty year groups and announces the count; empty matches provide a clear-all link. URLs preserve filtering across reloads and browser history. Original Nowly SVG identity is shown beside the project name, outside cover art.
+Bordered 16:9 inline cover, mono date, title, two-line description (three on mobile) and pill tags linking to `/blog/?tag=…`. The newest post carries a "最新" mark: an accent point with an outer ring. Hover turns the cover border accent and underlines the title; covers never scale. The cover link is removed from the tab order; the title is the accessible link.
+
+### Project card
+
+Surface fill, 1px line border, original icon beside the name, description, mono category, an outlined pill "项目页" button when a website exists, and an accent-underlined GitHub link. Konbini keeps both links.
+
+### Tag filter
+
+A text tab row on a soft baseline: mono label, unboxed buttons, mono counts. The active tag uses ink text and a 1.5px accent underline. Choices and counts come from frontmatter; URL, reload and history behavior are preserved; a screen-reader status announces the count.
 
 ### Reading surface
 
-Article prose uses the narrow measure, spacious line-height, accented underlined links, tonal inline code, scrolling code blocks and muted ruled blockquotes. Tables use quiet header fills and bottom rules, inside labelled keyboard-focusable scroll regions.
+Ink links with accent underlines, tonal inline code, bordered code blocks, line-ruled blockquotes, quiet table headers with a stronger bottom rule.
+
+### Icons and covers
+
+`src/components/Icon.astro` inlines `src/skvl/icons/*.svg`; `src/components/Cover.astro` inlines local SVG covers and falls back to `<img>` for other images. Lines use `currentColor` and the accent point reads `--vl-accent`, so both follow the theme. Never reference SKVL-1 icons through `<img>`.
+
+### Footer and favicon
+
+Mono footer with “设计语言” (`/skvl/`), GitHub and RSS. The favicon is the SKVL-1 logo, a square outline with one accent point, with a dark-scheme variant.
+
+### Motion
+
+Durations are fixed by action type (`--vl-dur-state` 320ms for hover and color changes); the radius knob only sets the easing (`--vl-ease`, currently `cubic-bezier(0.37, 0.56, 0.28, 1)`). No hover scaling, parallax or decorative loops. `prefers-reduced-motion` zeroes all durations and disables smooth scrolling.
 
 ### Keyboard focus and skip link
 
-Interactive focus uses an accent outline (2px), offset (5px), with (3px) rounding. The skip link becomes visible on focus at the top of the page and leads directly to main content.
+Focus uses a 2px `accent-ink` outline with 3px offset. The skip link appears on focus and leads to the main content.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep blog and projects in vertically arranged sections.
-- **Do** default new article covers to the geometric line system after reading the article.
-- **Do** look for the original project icon and place it beside the name. Use a text-only card for a project without an original icon.
-- **Do** use the same cover artwork in both themes.
-- **Do** preserve readable article width and horizontally scrollable tables.
-- **Do** preserve system/light/dark selection, remembered preference, visible keyboard focus and reduced-motion support.
+- **Do** use `--vl-*` tokens for every color and duration, and for sizes wherever a token exists.
+- **Do** regenerate `src/skvl/` with `npm run skvl:sync` and covers with `design/cover-systems/skvl-covers.mjs` instead of editing their output.
+- **Do** keep blog and projects stacked vertically, at most four of each on the homepage.
+- **Do** give every cover exactly one accent point with a real meaning.
+- **Do** keep keyboard focus visible, the skip link, and reduced-motion support.
 
 ### Don't:
-- **Don't** split the homepage into blog-left/project-right columns.
-- **Don't** place project icons, invented logos, text or fabricated interfaces inside geometric covers.
-- **Don't** introduce paper-relief artwork unless the user requests that alternative.
-- **Don't** add personal introductions or personal/professional browsing modes.
-- **Don't** use theme inversion filters, shadows or gradients on geometric covers.
+- **Don't** use the accent for backgrounds, large areas, body or heading text.
+- **Don't** add shadows for depth, gradients, emoji icons or decorative motion.
+- **Don't** split the homepage into columns or add a personal introduction.
+- **Don't** put project icons, logos or text inside covers.
+- **Don't** add Google Fonts or reference SKVL-1 icons through `<img>`.

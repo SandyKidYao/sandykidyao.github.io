@@ -7,103 +7,118 @@
       "id": "a-watcher",
       "src": "/covers/a-watcher.svg",
       "style": "geometric-line",
-      "method": "authored-svg",
+      "method": "generated-svg",
       "prompt": "design/cover-systems/prompts/geometric-line.md",
-      "social": "/covers/social/a-watcher.png"
+      "social": "/covers/social/a-watcher.png",
+      "system": "SKVL-1"
     },
     {
       "id": "agent-safety",
       "src": "/covers/agent-safety.svg",
       "style": "geometric-line",
-      "method": "authored-svg",
+      "method": "generated-svg",
       "prompt": "design/cover-systems/prompts/geometric-line.md",
-      "social": "/covers/social/agent-safety.png"
+      "social": "/covers/social/agent-safety.png",
+      "system": "SKVL-1"
     },
     {
       "id": "baner",
       "src": "/covers/baner.svg",
       "style": "geometric-line",
-      "method": "authored-svg",
-      "prompt": "design/cover-systems/prompts/geometric-line.md"
+      "method": "generated-svg",
+      "prompt": "design/cover-systems/prompts/geometric-line.md",
+      "system": "SKVL-1",
+      "social": "/covers/social/baner.png"
     },
     {
       "id": "blogbuddy",
       "src": "/covers/blogbuddy.svg",
       "style": "geometric-line",
-      "method": "authored-svg",
-      "prompt": "design/cover-systems/prompts/geometric-line.md"
+      "method": "generated-svg",
+      "prompt": "design/cover-systems/prompts/geometric-line.md",
+      "system": "SKVL-1",
+      "social": "/covers/social/blogbuddy.png"
     },
     {
       "id": "ai-hardware",
       "src": "/covers/ai-hardware.svg",
       "style": "geometric-line",
-      "method": "authored-svg",
+      "method": "generated-svg",
       "prompt": "design/cover-systems/prompts/geometric-line.md",
-      "social": "/covers/social/ai-hardware.png"
+      "social": "/covers/social/ai-hardware.png",
+      "system": "SKVL-1"
     },
     {
       "id": "ai-workflow",
       "src": "/covers/ai-workflow.svg",
       "style": "geometric-line",
-      "method": "authored-svg",
+      "method": "generated-svg",
       "prompt": "design/cover-systems/prompts/geometric-line.md",
-      "social": "/covers/social/ai-workflow.png"
+      "social": "/covers/social/ai-workflow.png",
+      "system": "SKVL-1"
     },
     {
       "id": "cheap-code",
       "src": "/covers/cheap-code.svg",
       "style": "geometric-line",
-      "method": "authored-svg",
+      "method": "generated-svg",
       "prompt": "design/cover-systems/prompts/geometric-line.md",
-      "social": "/covers/social/cheap-code.png"
+      "social": "/covers/social/cheap-code.png",
+      "system": "SKVL-1"
     },
     {
       "id": "default",
       "src": "/covers/default.svg",
       "style": "geometric-line",
-      "method": "authored-svg",
+      "method": "generated-svg",
       "prompt": "design/cover-systems/prompts/geometric-line.md",
-      "social": "/covers/social/default.png"
+      "social": "/covers/social/default.png",
+      "system": "SKVL-1"
     },
     {
       "id": "evk",
       "src": "/covers/evk.svg",
       "style": "geometric-line",
-      "method": "authored-svg",
+      "method": "generated-svg",
       "prompt": "design/cover-systems/prompts/geometric-line.md",
-      "social": "/covers/social/evk.png"
+      "social": "/covers/social/evk.png",
+      "system": "SKVL-1"
     },
     {
       "id": "konbini",
       "src": "/covers/konbini.svg",
       "style": "geometric-line",
-      "method": "authored-svg",
+      "method": "generated-svg",
       "prompt": "design/cover-systems/prompts/geometric-line.md",
-      "social": "/covers/social/konbini.png"
+      "social": "/covers/social/konbini.png",
+      "system": "SKVL-1"
     },
     {
       "id": "nowly",
       "src": "/covers/nowly.svg",
       "style": "geometric-line",
-      "method": "authored-svg",
+      "method": "generated-svg",
       "prompt": "design/cover-systems/prompts/geometric-line.md",
-      "social": "/covers/social/nowly.png"
+      "social": "/covers/social/nowly.png",
+      "system": "SKVL-1"
     },
     {
       "id": "wallpaper-shift",
       "src": "/covers/wallpaper-shift.svg",
       "style": "geometric-line",
-      "method": "authored-svg",
+      "method": "generated-svg",
       "prompt": "design/cover-systems/prompts/geometric-line.md",
-      "social": "/covers/social/wallpaper-shift.png"
+      "social": "/covers/social/wallpaper-shift.png",
+      "system": "SKVL-1"
     },
     {
       "id": "xiaobai",
       "src": "/covers/xiaobai.svg",
       "style": "geometric-line",
-      "method": "authored-svg",
+      "method": "generated-svg",
       "prompt": "design/cover-systems/prompts/geometric-line.md",
-      "social": "/covers/social/xiaobai.png"
+      "social": "/covers/social/xiaobai.png",
+      "system": "SKVL-1"
     }
   ],
   "iconSources": {
@@ -113,5 +128,8 @@
     "/icons/nowly.svg": "https://raw.githubusercontent.com/SandyKidYao/nowly/main/assets/brand/nowly-app-icon.svg",
     "/icons/blogbuddy.png": "https://raw.githubusercontent.com/FulcrumStd/blogbuddy/main/images/icon.png",
     "/icons/baner.png": "https://raw.githubusercontent.com/SandyKidYao/baner/main/site/icon.png"
-  }
+  },
+  "system": "SKVL-1",
+  "generator": "design/cover-systems/skvl-covers.mjs",
+  "colorRule": "Colors are var(--vl-surface|fg|muted|accent, light fallback); covers are inlined so they follow the theme; exactly one accent point per cover"
 }

@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SandyKid">
-  <rect width="128" height="128" rx="30" fill="#E1E6F4"/>
-  <g fill="none" stroke="#5267A9" stroke-width="5"><rect x="26" y="26" width="76" height="76" rx="23"/><circle cx="64" cy="64" r="16"/></g>
-  <style>@media(prefers-color-scheme:dark){rect{fill:#263529}g{stroke:#c5ec90}g rect{fill:none}}</style>
+  <style>.b{fill:#ffffff}.l{fill:none;stroke:#161718}.a{fill:#3659b5}@media(prefers-color-scheme:dark){.b{fill:#191b1c}.l{stroke:#e9ebec}.a{fill:#658dee}}</style>
+  <!-- SKVL-1 标志：一个方框加一个主色点，圆角 35 -->
+  <rect class="b" width="128" height="128" rx="22"/>
+  <rect class="l" x="24" y="24" width="64" height="64" rx="11" stroke-width="9"/>
+  <rect class="a" x="70" y="70" width="36" height="36" rx="6.3"/>
 </svg>

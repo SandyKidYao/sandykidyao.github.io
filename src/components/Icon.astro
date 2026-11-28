@@ -1,0 +1,15 @@
+---
+/* SKVL-1 图标：内联 src/skvl/icons/ 里的 SVG，线条用 currentColor，主色点读 --vl-accent，
+   所以会跟随主题。不要用 <img> 引用这些图标，<img> 里的 SVG 读不到页面颜色。 */
+interface Props { name: string; size?: number; class?: string; label?: string }
+const icons = import.meta.glob<string>('../skvl/icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const { name, size = 20, class: className, label } = Astro.props;
+const raw = icons[`../skvl/icons/${name}.svg`];
+if (!raw) throw new Error(`没有这个 SKVL-1 图标：${name}`);
+const classes = ['icon', className].filter(Boolean).join(' ');
+const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
+const svg = raw
+  .replace('width="24" height="24"', `width="${size}" height="${size}"`)
+  .replace('<svg ', `<svg class="${classes}" ${a11y} `);
+---
+<Fragment set:html={svg} />

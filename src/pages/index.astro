@@ -5,9 +5,11 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContentCard from '../components/ContentCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Icon from '../components/Icon.astro';
 import { projects } from '../data/projects';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-const posts = (await getCollection('blog')).sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0,4);
+const allPosts = (await getCollection('blog')).sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = allPosts.slice(0,4);
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -16,11 +18,11 @@ const posts = (await getCollection('blog')).sort((a,b) => b.data.pubDate.valueOf
     <Header />
     <main class="container home-main" id="main">
       <section aria-labelledby="writing-heading">
-        <div class="section-heading"><h1 id="writing-heading">最近的文章</h1><a href="/blog/">全部文章 <span aria-hidden="true">→</span></a></div>
-        {posts.length ? <div class="blog-grid">{posts.map((post, i) => <ContentCard post={post} eager={i < 2} />)}</div> : <p class="empty-state">还没有文章，下一篇想法正在路上。</p>}
+        <div class="section-heading"><div class="section-title"><h1 id="writing-heading">最近的文章</h1><span class="section-count">共 {allPosts.length} 篇</span></div><a class="more-link" href="/blog/">全部文章<Icon name="arrow" size={16} /></a></div>
+        {posts.length ? <div class="blog-grid">{posts.map((post, i) => <ContentCard post={post} eager={i < 2} latest={i === 0} />)}</div> : <p class="empty-state">还没有文章，下一篇想法正在路上。</p>}
       </section>
       <section class="projects-section" id="projects" aria-labelledby="projects-heading">
-        <div class="section-heading"><h2 id="projects-heading">项目</h2><a href="/projects/">全部项目 <span aria-hidden="true">→</span></a></div>
+        <div class="section-heading"><div class="section-title"><h2 id="projects-heading">项目</h2><span class="section-count">共 {projects.length} 个</span></div><a class="more-link" href="/projects/">全部项目<Icon name="arrow" size={16} /></a></div>
         <div class="project-grid">{projects.slice(0, 4).map(project => <ProjectCard project={project} />)}</div>
       </section>
     </main>

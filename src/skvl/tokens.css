@@ -1,0 +1,142 @@
+/* SKVL-1 · tokens（kit 0.1.0）
+   参数：圆角 35 · 主色 #3659B5 · 分裂互补
+   由 kit/build.mjs 生成。改参数请重新生成，不要手改。 */
+:root {
+  color-scheme: light;
+  --vl-radius: 0.35;
+
+  /* 颜色（浅色） */
+  --vl-bg: #f4f5f5;
+  --vl-surface: #ffffff;
+  --vl-fg: #161718;
+  --vl-muted: #6a6f73;
+  --vl-line: #cdd1d3;
+  --vl-line-soft: #e5e8e9;
+  --vl-accent: #3659b5;
+  --vl-accent-ink: #3659b5;
+  --vl-second: #bc671c;
+  --vl-second-ink: #a75500;
+  --vl-third: #7e8901;
+  --vl-third-ink: #6c7600;
+  --vl-danger: #d7372b;
+  --vl-danger-ink: #b8291f;
+
+  /* 圆角 */
+  --vl-r-xs: 1.4px;
+  --vl-r-sm: 2.8px;
+  --vl-r-md: 5.6px;
+  --vl-r-pill: 7px;
+  --vl-r-dot: 18%;
+
+  /* 字体 */
+  --vl-font-sans: "IBM Plex Sans", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vl-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --vl-text-xs: 12px;
+  --vl-leading-xs: 1.5;
+  --vl-text-sm: 13px;
+  --vl-leading-sm: 1.6;
+  --vl-text-md: 15px;
+  --vl-leading-md: 1.7;
+  --vl-text-lg: 18px;
+  --vl-leading-lg: 1.4;
+  --vl-text-xl: 22px;
+  --vl-leading-xl: 1.35;
+  --vl-text-2xl: 28px;
+  --vl-leading-2xl: 1.3;
+  --vl-text-3xl: 40px;
+  --vl-leading-3xl: 1.2;
+  --vl-weight-regular: 400;
+  --vl-weight-medium: 500;
+
+  /* 间距 */
+  --vl-space-1: 4px;
+  --vl-space-2: 8px;
+  --vl-space-3: 12px;
+  --vl-space-4: 16px;
+  --vl-space-5: 24px;
+  --vl-space-6: 32px;
+  --vl-space-7: 48px;
+  --vl-space-8: 64px;
+
+  /* 线 */
+  --vl-border: 1px;
+  --vl-stroke-icon: 1.5px;
+  --vl-stroke-active: 1.75px;
+  --vl-dash: 3 3;
+
+  /* 布局 */
+  --vl-content-max: 1120px;
+  --vl-prose-max: 680px;
+  --vl-gutter: 16px;
+  --vl-control-h: 36px;
+  --vl-control-h-compact: 32px;
+  --vl-row-h: 40px;
+  --vl-row-h-compact: 32px;
+
+  /* SVG：线头、接头、图表平滑度、连线拐角 */
+  --vl-linecap: round;
+  --vl-linejoin: round;
+  --vl-smooth: 0.35;
+  --vl-corner: 5.6px;
+
+  /* 动效（质感：利落） */
+  --vl-dur-state: 320ms;
+  --vl-dur-pop: 420ms;
+  --vl-dur-draw: 600ms;
+  --vl-dur-stagger: 320ms;
+  --vl-dur-flow: 1500ms;
+  --vl-dur-breath: 2400ms;
+  --vl-ease: cubic-bezier(0.37, 0.56, 0.28, 1);
+  --vl-ease-flat: cubic-bezier(0.37, 0.56, 0.28, 1);
+  --vl-corner-pause: 0ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --vl-bg: #111213;
+    --vl-surface: #191b1c;
+    --vl-fg: #e9ebec;
+    --vl-muted: #959b9f;
+    --vl-line: #3a3e41;
+    --vl-line-soft: #25282a;
+    --vl-accent: #658dee;
+    --vl-accent-ink: #95b6ff;
+    --vl-second: #d07934;
+    --vl-second-ink: #f99e5c;
+    --vl-third: #8f9b26;
+    --vl-third-ink: #b4c253;
+    --vl-danger: #ff6b5e;
+    --vl-danger-ink: #ff8a80;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --vl-bg: #111213;
+  --vl-surface: #191b1c;
+  --vl-fg: #e9ebec;
+  --vl-muted: #959b9f;
+  --vl-line: #3a3e41;
+  --vl-line-soft: #25282a;
+  --vl-accent: #658dee;
+  --vl-accent-ink: #95b6ff;
+  --vl-second: #d07934;
+  --vl-second-ink: #f99e5c;
+  --vl-third: #8f9b26;
+  --vl-third-ink: #b4c253;
+  --vl-danger: #ff6b5e;
+  --vl-danger-ink: #ff8a80;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vl-dur-state: 0ms;
+    --vl-dur-pop: 0ms;
+    --vl-dur-draw: 0ms;
+    --vl-dur-stagger: 0ms;
+    --vl-dur-flow: 0ms;
+    --vl-dur-breath: 0ms;
+    --vl-corner-pause: 0ms;
+  }
+}

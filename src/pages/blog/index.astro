@@ -26,7 +26,7 @@ const tagCount = (tag: string) => posts.filter(post => post.data.tags.includes(t
         <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
       </div>}
       <p class="empty-state" id="no-tag-matches" hidden>没有符合这个标签的文章。<a href="/blog/" data-clear-filter>查看全部文章</a></p>
-      {years.map(year => <section class="archive-year" aria-labelledby={`year-${year}`}><h2 id={`year-${year}`}>{year}</h2><div class="blog-grid archive-grid">{posts.filter(post => post.data.pubDate.getUTCFullYear() === year).map(post => <ContentCard post={post} />)}</div></section>)}
+      {years.map(year => <section class="archive-year" aria-labelledby={`year-${year}`}><h2 id={`year-${year}`}>{year}</h2><div class="blog-grid archive-grid">{posts.filter(post => post.data.pubDate.getUTCFullYear() === year).map(post => <ContentCard post={post} latest={post.id === posts[0]?.id} />)}</div></section>)}
       {!posts.length && <p class="empty-state">还没有文章，下一篇想法正在路上。</p>}
     </main>
     <Footer />

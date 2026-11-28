@@ -1,40 +1,36 @@
 {
-  "status": "geometric-line-samples-under-review",
+  "status": "skvl-1-active",
+  "system": "SKVL-1",
+  "generator": "design/cover-systems/skvl-covers.mjs",
   "identityRule": "Project icons appear next to project names only; never composited inside cover art",
-  "format": "1600×900 SVG; no embedded title, logo, labels or decorative border",
+  "format": "1600×900 SVG, full-bleed surface ground, no embedded text, logo, labels or border",
   "stroke": {
     "width": 6,
-    "caps": "round",
-    "joins": "round"
+    "caps": "follow tokens svg.linecap",
+    "joins": "follow tokens svg.linejoin"
   },
+  "colors": {
+    "ground": "var(--vl-surface, #ffffff)",
+    "primaryLine": "var(--vl-fg, #161718)",
+    "supportingLine": "var(--vl-muted, #6a6f73)",
+    "accentPoint": "var(--vl-accent, #3659b5) — exactly one per cover, placed where it means something"
+  },
+  "radius": "structural corner radius = radius parameter × half of the shorter side; fixed geometry (circles, LEGO bricks) unchanged",
+  "theme": "Inlined into pages via src/components/Cover.astro so colors follow light and dark themes; social PNGs use the light fallback",
   "composition": {
     "alignment": "center at 800,450",
     "primaryFootprint": "about 55–65% width",
-    "symmetry": "Choose an explicit axis or rotation; preserve structural balance; semantic differences may vary within repeated equal frames",
+    "symmetry": "explicit axis or equal repeated frames; the accent point is the only element allowed to break symmetry",
     "whitespace": "at least 12% outer clearance"
   },
-  "colors": {
-    "safety": {
-      "ground": "#E1E6F4",
-      "ink": "#5267A9"
-    },
-    "wallpaper": {
-      "ground": "#E1EAE5",
-      "ink": "#567A6D"
-    },
-    "xiaobai": {
-      "ground": "#EAE5F1",
-      "ink": "#7C689B"
-    }
-  },
   "avoid": [
+    "more than one accent point",
+    "extra colors",
     "off-center repeated units",
     "inconsistent stroke weights",
     "arbitrary decoration",
-    "grain",
     "shadows",
-    "gradient grounds",
+    "gradients",
     "text inside covers"
-  ],
-  "generationStrategy": "AI proposes content metaphor and geometry; use SVG coordinates to enforce exact symmetry and stroke consistency."
+  ]
 }

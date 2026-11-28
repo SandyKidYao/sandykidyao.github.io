@@ -1,0 +1,940 @@
+<!-- 由 scripts/sync-skvl.mjs 从 playground 同步生成，不要手改 -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKVL-1 规范</title>
+<style>@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/skvl/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/skvl/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/skvl/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/skvl/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}</style>
+<style>
+/* 布局：顶部常驻旋钮；左侧目录（宽屏时常驻）；右侧是规范正文。
+   本页自己就用这套语言排版，所有 --vl-* 都是规范里定义的 token，颜色和圆角由脚本按旋钮写入。 */
+:root {
+  /* 灰阶 */
+  --vl-bg: #f4f5f5; --vl-surface: #ffffff; --vl-fg: #161718; --vl-muted: #6a6f73; --vl-line: #cdd1d3; --vl-line-soft: #e5e8e9;
+  /* 变量（脚本覆盖） */
+  --vl-radius: 0.35;
+  --accent-l: #2f55e4; --accent-ink-l: #2f55e4; --accent-d: #6b86f0; --accent-ink-d: #93a6f5;
+  --second-l: #e3953a; --second-ink-l: #a86010; --second-d: #e3953a; --second-ink-d: #ecb070;
+  --third-l: #b9a52c; --third-ink-l: #7d6c00; --third-d: #c4b23f; --third-ink-d: #d8c76a;
+  --danger-l: #d7372b; --danger-ink-l: #b8291f; --danger-d: #ff6b5e; --danger-ink-d: #ff8a80;
+  /* 字体 */
+  --vl-font-sans: "IBM Plex Sans", "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
+  --vl-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  /* 字号 */
+  --vl-text-xs: 12px; --vl-text-sm: 13px; --vl-text-md: 15px; --vl-text-lg: 18px; --vl-text-xl: 22px; --vl-text-2xl: 28px; --vl-text-3xl: 40px;
+  /* 间距 */
+  --vl-space-1: 4px; --vl-space-2: 8px; --vl-space-3: 12px; --vl-space-4: 16px; --vl-space-5: 24px; --vl-space-6: 32px; --vl-space-7: 48px; --vl-space-8: 64px;
+  /* 线 */
+  --vl-border: 1px; --vl-stroke-icon: 1.5px; --vl-stroke-active: 1.75px;
+  /* 动效 */
+  --vl-dur-state: 320ms; --vl-dur-pop: 420ms; --vl-dur-draw: 600ms; --vl-dur-flow: 1500ms; --vl-dur-breath: 2400ms;
+  --vl-ease: cubic-bezier(.25, .8, .25, 1);
+}
+:root, .tk {
+  --vl-accent: var(--accent-l); --vl-accent-ink: var(--accent-ink-l);
+  --vl-second: var(--second-l); --vl-second-ink: var(--second-ink-l);
+  --vl-third: var(--third-l); --vl-third-ink: var(--third-ink-l);
+  --vl-danger: var(--danger-l); --vl-danger-ink: var(--danger-ink-l);
+  --vl-r-xs: calc(var(--vl-radius) * 4px);
+  --vl-r-sm: calc(var(--vl-radius) * 8px);
+  --vl-r-md: calc(var(--vl-radius) * 16px);
+  --vl-r-pill: calc(var(--vl-radius) * 20px);
+  --vl-r-dot: calc(var(--vl-radius) * 50%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --vl-bg: #111213; --vl-surface: #191b1c; --vl-fg: #e9ebec; --vl-muted: #959b9f; --vl-line: #3a3e41; --vl-line-soft: #25282a; color-scheme: dark; }
+  :root:not([data-theme="light"]), :root:not([data-theme="light"]) .tk { --vl-accent: var(--accent-d); --vl-accent-ink: var(--accent-ink-d); --vl-second: var(--second-d); --vl-second-ink: var(--second-ink-d); --vl-third: var(--third-d); --vl-third-ink: var(--third-ink-d); --vl-danger: var(--danger-d); --vl-danger-ink: var(--danger-ink-d); }
+}
+:root[data-theme="dark"] { --vl-bg: #111213; --vl-surface: #191b1c; --vl-fg: #e9ebec; --vl-muted: #959b9f; --vl-line: #3a3e41; --vl-line-soft: #25282a; color-scheme: dark; }
+:root[data-theme="dark"], :root[data-theme="dark"] .tk { --vl-accent: var(--accent-d); --vl-accent-ink: var(--accent-ink-d); --vl-second: var(--second-d); --vl-second-ink: var(--second-ink-d); --vl-third: var(--third-d); --vl-third-ink: var(--third-ink-d); --vl-danger: var(--danger-d); --vl-danger-ink: var(--danger-ink-d); }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scroll-padding-top: 80px; }
+body { background: var(--vl-bg); color: var(--vl-fg); font-family: var(--vl-font-sans); font-size: var(--vl-text-md); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { margin: 0; font-weight: 500; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+code, .mono { font-family: var(--vl-font-mono); font-size: .88em; }
+:focus-visible { outline: 2px solid var(--vl-accent-ink); outline-offset: 2px; }
+
+/* SVG 类 */
+.ln { stroke: var(--vl-fg); } .lnm { stroke: var(--vl-muted); } .lns { stroke: var(--vl-line); }
+.nd { fill: var(--vl-surface); }
+.ac { fill: var(--vl-accent); stroke: var(--vl-accent); }
+.acln { stroke: var(--vl-accent-ink); }
+.s1ln { stroke: var(--vl-second-ink); }
+.s2ln { stroke: var(--vl-third-ink); }
+.dgln { stroke: var(--vl-danger-ink); }
+.fgf { fill: var(--vl-fg); stroke: var(--vl-fg); }
+.t { fill: var(--vl-fg); stroke: none; } .tm { fill: var(--vl-muted); stroke: none; }
+svg .ac.ring { stroke: var(--vl-surface); stroke-width: 2; }
+.pop, .breath { transform-box: fill-box; transform-origin: center; }
+
+/* ---------- 旋钮栏 ---------- */
+.controls { position: sticky; top: 0; z-index: 5; background: var(--vl-bg); border-bottom: var(--vl-border) solid var(--vl-line); }
+@media (max-width: 760px) { .controls { position: static; } html { scroll-padding-top: 16px; } }
+.ctl-row { max-width: 1240px; margin: 0 auto; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: var(--vl-text-sm); margin-right: 8px; }
+.brand svg { width: 20px; height: 20px; display: block; }
+.brand small { font-family: var(--vl-font-mono); color: var(--vl-muted); font-weight: 400; }
+.ctl { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ctl .lbl, .ctl label { font-size: var(--vl-text-sm); color: var(--vl-muted); white-space: nowrap; }
+.ctl input[type="range"] { width: 130px; accent-color: var(--vl-fg); }
+.ctl output { font-family: var(--vl-font-mono); font-size: var(--vl-text-xs); min-width: 2.5em; font-variant-numeric: tabular-nums; }
+.presets { display: flex; gap: 6px; }
+.presets button { width: 20px; height: 20px; border: var(--vl-border) solid var(--vl-line); border-radius: var(--vl-r-dot); cursor: pointer; padding: 0; }
+.presets button[aria-pressed="true"] { outline: 1.5px solid var(--vl-fg); outline-offset: 2px; }
+.ctl input[type="color"] { width: 26px; height: 22px; border: var(--vl-border) solid var(--vl-line); border-radius: var(--vl-r-xs); background: var(--vl-surface); padding: 2px; cursor: pointer; }
+.seg { display: inline-flex; border: var(--vl-border) solid var(--vl-line); border-radius: var(--vl-r-sm); overflow: hidden; }
+.seg button { background: transparent; border: 0; padding: 2px 10px; font-size: var(--vl-text-sm); cursor: pointer; color: var(--vl-muted); }
+.seg button + button { border-left: var(--vl-border) solid var(--vl-line); }
+.seg button[aria-pressed="true"] { color: var(--vl-fg); background: var(--vl-line-soft); }
+
+/* ---------- 版式 ---------- */
+.layout { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--vl-space-7); }
+@media (max-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
+.toc { position: sticky; top: 64px; align-self: start; padding-block: var(--vl-space-7); font-size: var(--vl-text-sm); }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.toc a { display: flex; gap: 10px; text-decoration: none; color: var(--vl-muted); padding: 3px 0; }
+.toc a:hover { color: var(--vl-fg); }
+.toc a span { font-family: var(--vl-font-mono); font-size: var(--vl-text-xs); width: 1.6em; color: var(--vl-muted); }
+.toc a.on { color: var(--vl-fg); }
+.toc a.on span::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: var(--vl-r-dot); background: var(--vl-accent); vertical-align: middle; position: relative; top: -1px; }
+main { padding-block: var(--vl-space-7) 96px; min-width: 0; }
+
+.hero { display: grid; gap: var(--vl-space-4); padding-bottom: var(--vl-space-7); border-bottom: var(--vl-border) solid var(--vl-line); }
+.eyebrow { font-family: var(--vl-font-mono); font-size: var(--vl-text-xs); color: var(--vl-muted); letter-spacing: .04em; }
+.hero h1 { font-size: var(--vl-text-3xl); line-height: 1.2; }
+.hero p { max-width: 40em; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: var(--vl-space-2) var(--vl-space-5); font-size: var(--vl-text-sm); color: var(--vl-muted); }
+
+section.sec { padding-top: var(--vl-space-8); display: grid; gap: var(--vl-space-5); }
+.sec > header { display: grid; gap: var(--vl-space-2); }
+.sec h2 { font-size: var(--vl-text-2xl); line-height: 1.3; display: flex; gap: var(--vl-space-3); align-items: baseline; flex-wrap: wrap; }
+.sec h2 .no { font-family: var(--vl-font-mono); font-size: var(--vl-text-md); color: var(--vl-muted); font-weight: 400; }
+.sec > header p { color: var(--vl-muted); max-width: 44em; }
+.sec h3 { font-size: var(--vl-text-lg); line-height: 1.4; margin-top: var(--vl-space-4); display: flex; gap: var(--vl-space-3); align-items: baseline; flex-wrap: wrap; }
+.sec h3 .no { font-family: var(--vl-font-mono); font-size: var(--vl-text-sm); color: var(--vl-muted); font-weight: 400; }
+.tbd { font-size: var(--vl-text-xs); font-weight: 400; border: var(--vl-border) dashed var(--vl-second-ink); color: var(--vl-second-ink); border-radius: var(--vl-r-pill); padding: 0 8px; line-height: 1.7; }
+.prose { max-width: 44em; display: grid; gap: var(--vl-space-3); }
+.prose ul, .prose ol { margin: 0; padding-left: 1.3em; display: grid; gap: var(--vl-space-2); }
+.prose li::marker { color: var(--vl-muted); }
+.note { font-size: var(--vl-text-sm); color: var(--vl-muted); max-width: 44em; }
+
+.frame { background: var(--vl-surface); border: var(--vl-border) solid var(--vl-line); border-radius: var(--vl-r-md); overflow: hidden; }
+.pad { padding: var(--vl-space-5); }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: var(--vl-text-sm); font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px var(--vl-space-4); border-bottom: var(--vl-border) solid var(--vl-line-soft); vertical-align: top; font-weight: 400; }
+th { font-size: var(--vl-text-xs); color: var(--vl-muted); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td code { white-space: nowrap; }
+td.n { text-align: right; }
+
+.chip { display: inline-flex; align-items: center; gap: 8px; font-family: var(--vl-font-mono); font-size: 11px; white-space: nowrap; }
+.chip i { width: 18px; height: 18px; border-radius: var(--vl-r-xs); display: inline-block; border: var(--vl-border) solid var(--vl-line); flex: none; }
+
+/* 原则 */
+.principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vl-space-3); }
+@media (max-width: 700px) { .principles { grid-template-columns: minmax(0, 1fr); } }
+.principle { padding: var(--vl-space-5); display: grid; gap: var(--vl-space-2); align-content: start; }
+.principle .ic { width: 28px; height: 28px; color: var(--vl-fg); }
+.principle .ic svg { width: 28px; height: 28px; display: block; overflow: visible; }
+.principle b { font-weight: 500; font-size: var(--vl-text-lg); }
+.principle p { font-size: var(--vl-text-sm); color: var(--vl-muted); }
+
+/* do / don't */
+.dd { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vl-space-3); }
+@media (max-width: 700px) { .dd { grid-template-columns: minmax(0, 1fr); } }
+.dd > div { padding: var(--vl-space-4) var(--vl-space-5); font-size: var(--vl-text-sm); display: grid; gap: var(--vl-space-2); align-content: start; }
+.dd h4 { font-size: var(--vl-text-xs); color: var(--vl-muted); display: flex; align-items: center; gap: 6px; }
+.dd h4 svg { width: 14px; height: 14px; }
+.dd ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+
+/* 标记 */
+.mk { width: 8px; height: 8px; border: 1.5px solid currentColor; border-radius: var(--vl-r-dot); display: inline-block; flex: none; color: var(--vl-fg);
+  transition: background-color var(--vl-dur-state) var(--vl-ease), border-color var(--vl-dur-state) var(--vl-ease), box-shadow var(--vl-dur-state) var(--vl-ease); }
+.mk.done { background: var(--vl-fg); border-color: var(--vl-fg); }
+.mk.run { background: var(--vl-accent); border-color: var(--vl-accent); box-shadow: 0 0 0 2px var(--vl-surface), 0 0 0 3.5px var(--vl-accent-ink); }
+.mk.wait { color: var(--vl-second-ink); background: transparent; }
+.mk.todo { color: var(--vl-muted); border-style: dashed; background: transparent; }
+.mk.fail { color: var(--vl-danger-ink); background:
+  linear-gradient(45deg, transparent 40%, currentColor 40% 60%, transparent 60%),
+  linear-gradient(-45deg, transparent 40%, currentColor 40% 60%, transparent 60%); }
+.mk.lg { width: 14px; height: 14px; }
+.tag { display: inline-flex; align-items: center; gap: 8px; border: var(--vl-border) solid var(--vl-line); border-radius: var(--vl-r-pill); padding: 1px 10px; font-size: var(--vl-text-xs); white-space: nowrap; line-height: 1.7; }
+.tag.run { border-color: var(--vl-accent-ink); color: var(--vl-accent-ink); }
+.tag.wait { border-color: var(--vl-second-ink); color: var(--vl-second-ink); }
+.tag.todo { color: var(--vl-muted); border-style: dashed; }
+.tag.fail { border-color: var(--vl-danger-ink); color: var(--vl-danger-ink); }
+
+/* 演示区 */
+.demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--vl-space-3); }
+.demo-box { padding: var(--vl-space-5); display: grid; gap: var(--vl-space-4); align-content: start; }
+.demo-box h4 { font-size: var(--vl-text-xs); color: var(--vl-muted); }
+.row { display: flex; flex-wrap: wrap; gap: var(--vl-space-3); align-items: center; }
+
+/* 组件 */
+.btn { display: inline-flex; align-items: center; gap: 8px; border: var(--vl-border) solid var(--vl-fg); border-radius: var(--vl-r-pill); padding: 6px 16px; font-size: 14px; cursor: pointer; background: transparent; line-height: 1.5; transition: border-color var(--vl-dur-state) var(--vl-ease); }
+.btn svg { width: 16px; height: 16px; display: block; }
+.btn.solid { background: var(--vl-fg); color: var(--vl-surface); }
+.btn.solid::before { content: ""; width: 6px; height: 6px; border-radius: var(--vl-r-dot); background: var(--vl-accent); }
+.btn:hover { border-color: var(--vl-accent-ink); }
+.btn.quiet { border-color: var(--vl-line); }
+.btn.danger { border-color: var(--vl-danger-ink); color: var(--vl-danger-ink); }
+.lnk { color: var(--vl-fg); text-decoration: underline; text-decoration-color: var(--vl-accent-ink); text-decoration-thickness: 1.5px; text-underline-offset: 5px; cursor: pointer; font-size: 14px; }
+.in { width: 100%; border: var(--vl-border) solid var(--vl-line); border-radius: var(--vl-r-sm); padding: 7px 12px; font: inherit; font-size: 14px; background: var(--vl-surface); color: var(--vl-fg); }
+.in:focus { outline: none; border-color: var(--vl-accent-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--vl-accent) 22%, transparent); }
+.in.err { border-color: var(--vl-danger-ink); }
+.field { display: grid; gap: 6px; font-size: var(--vl-text-sm); }
+.field .hint { font-size: var(--vl-text-xs); color: var(--vl-muted); }
+.field .hint.err { color: var(--vl-danger-ink); }
+.checks { display: grid; gap: 8px; font-size: 14px; }
+.checks label { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.checks input { appearance: none; -webkit-appearance: none; width: 16px; height: 16px; margin: 0; border: 1.5px solid var(--vl-fg); border-radius: calc(var(--vl-radius) * 8px); display: grid; place-content: center; cursor: pointer; }
+.checks input::after { content: ""; width: 8px; height: 8px; border-radius: var(--vl-r-dot); background: var(--vl-accent); transform: scale(0); transition: transform var(--vl-dur-state) var(--vl-ease); }
+.checks input:checked::after { transform: scale(1); }
+.tg { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+.tg input { appearance: none; -webkit-appearance: none; margin: 0; width: 38px; height: 22px; border: 1.5px solid var(--vl-fg); border-radius: calc(var(--vl-radius) * 11px); position: relative; cursor: pointer; }
+.tg input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 13px; height: 13px; border-radius: var(--vl-r-dot); background: var(--vl-fg); transition: left var(--vl-dur-state) var(--vl-ease), background var(--vl-dur-state) var(--vl-ease); }
+.tg input:checked::after { left: 19px; background: var(--vl-accent); }
+.tabs { display: flex; gap: var(--vl-space-5); font-size: 14px; color: var(--vl-muted); border-bottom: var(--vl-border) solid var(--vl-line-soft); }
+.tabs span { padding-bottom: 8px; border-bottom: 1.5px solid transparent; margin-bottom: -1px; cursor: pointer; }
+.tabs .on { color: var(--vl-fg); border-bottom-color: var(--vl-accent-ink); }
+.msg { display: flex; gap: 10px; align-items: flex-start; border: var(--vl-border) solid var(--vl-line); border-radius: var(--vl-r-sm); padding: 10px 12px; font-size: var(--vl-text-sm); }
+.msg svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+.msg.err { border-color: var(--vl-danger-ink); }
+.msg.err svg { color: var(--vl-danger-ink); }
+.msg b { font-weight: 500; }
+.card { border: var(--vl-border) solid var(--vl-line); border-radius: var(--vl-r-md); padding: var(--vl-space-4); display: grid; gap: var(--vl-space-2); background: var(--vl-surface); }
+.card .top { display: flex; align-items: center; gap: var(--vl-space-3); }
+.card .top svg { width: 32px; height: 32px; display: block; }
+.card b { font-family: var(--vl-font-mono); font-weight: 500; }
+.card p { font-size: var(--vl-text-sm); color: var(--vl-muted); }
+.card .foot { display: flex; justify-content: space-between; align-items: center; gap: var(--vl-space-2); font-size: var(--vl-text-xs); color: var(--vl-muted); }
+
+/* 图标 */
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); border-top: var(--vl-border) solid var(--vl-line-soft); border-left: var(--vl-border) solid var(--vl-line-soft); }
+.icons div { border-right: var(--vl-border) solid var(--vl-line-soft); border-bottom: var(--vl-border) solid var(--vl-line-soft); padding: 16px 6px 10px; display: grid; justify-items: center; gap: 6px; }
+.icons svg { width: 24px; height: 24px; display: block; overflow: visible; color: var(--vl-fg); }
+.icons span { font-size: 11px; color: var(--vl-muted); text-align: center; }
+
+/* 动效演示 */
+.demos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--vl-space-3); }
+@media (max-width: 1100px) { .demos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .demos { grid-template-columns: minmax(0, 1fr); } }
+.mdemo { display: grid; grid-template-rows: auto 1fr; }
+.mdemo .stage { aspect-ratio: 2 / 1; max-width: 100%; border-bottom: var(--vl-border) solid var(--vl-line-soft); display: grid; place-items: center; }
+.mdemo .stage svg { width: 100%; height: 100%; display: block; }
+.mdemo .foot { padding: 10px 14px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
+.mini { background: transparent; border: var(--vl-border) solid var(--vl-line); border-radius: var(--vl-r-sm); padding: 1px 10px; font-size: var(--vl-text-xs); cursor: pointer; }
+.mini:hover { border-color: var(--vl-fg); }
+.state-stage { display: flex; gap: 14px; align-items: center; }
+.state-stage .mk { width: 20px; height: 20px; border-width: 2px; }
+
+/* 字号样张 */
+.scale-row td:last-child { color: var(--vl-fg); }
+
+/* 间距样张 */
+.space-bar { height: 12px; background: var(--vl-fg); border-radius: var(--vl-r-xs); display: block; }
+
+/* 预设 */
+.presets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--vl-space-3); }
+.pcard { background: var(--vl-surface); border: var(--vl-border) solid var(--vl-line); border-radius: var(--vl-r-md); padding: var(--vl-space-4); display: grid; gap: var(--vl-space-3); text-align: left; cursor: pointer; }
+.pcard:hover { border-color: var(--vl-fg); }
+.pcard .top { display: flex; gap: 12px; align-items: center; }
+.pcard .top svg { width: 44px; height: 44px; display: block; }
+.pcard b { font-family: var(--vl-font-mono); font-weight: 500; display: block; }
+.pcard .par { font-family: var(--vl-font-mono); font-size: 11px; color: var(--vl-muted); }
+.pcard .row { gap: 8px; }
+.pcard .go { font-size: var(--vl-text-xs); color: var(--vl-muted); }
+
+/* AI 规则块 */
+.ai-block { position: relative; }
+.ai-block pre { margin: 0; padding: var(--vl-space-5); font-family: var(--vl-font-mono); font-size: 12.5px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai-block .copy { position: absolute; top: 12px; right: 12px; }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <div class="ctl-row">
+    <a class="brand" href="/" title="返回 SandyKid 首页" style="text-decoration:none"><span data-g="logo"></span>SKVL-1 <small>v0.1</small></a><a href="/" style="font-size:var(--vl-text-sm);color:var(--vl-muted);text-decoration:underline;text-decoration-color:var(--vl-accent-ink);text-underline-offset:4px">返回首页</a>
+    <div class="ctl"><label for="rad">圆角</label><input type="range" id="rad" min="0" max="100" value="35"><output id="radOut" for="rad"></output></div>
+    <div class="ctl"><span class="lbl">主色</span><div class="presets" id="presets"></div><input type="color" id="pc" value="#2f55e4" aria-label="自定义主色"></div>
+    <div class="ctl"><span class="lbl">辅色</span>
+      <div class="seg" id="mode"><button type="button" data-v="comp">互补</button><button type="button" data-v="split">分裂互补</button><button type="button" data-v="triad">三角</button></div>
+    </div>
+    <div class="ctl"><span class="lbl">主题</span>
+      <div class="seg" id="theme"><button type="button" data-v="system">系统</button><button type="button" data-v="light">浅</button><button type="button" data-v="dark">深</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="toc" aria-label="目录">
+    <ol id="toc">
+      <li><a href="#principles"><span>1</span>原则</a></li>
+      <li><a href="#knobs"><span>2</span>两个旋钮</a></li>
+      <li><a href="#color"><span>3</span>颜色</a></li>
+      <li><a href="#type"><span>4</span>字体</a></li>
+      <li><a href="#space"><span>5</span>间距与布局</a></li>
+      <li><a href="#shape"><span>6</span>形状与线</a></li>
+      <li><a href="#icons"><span>7</span>图标</a></li>
+      <li><a href="#motion"><span>8</span>动效</a></li>
+      <li><a href="#components"><span>9</span>组件</a></li>
+      <li><a href="#presets"><span>10</span>项目预设</a></li>
+      <li><a href="#a11y"><span>11</span>无障碍</a></li>
+      <li><a href="#ai"><span>12</span>交给 AI</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="eyebrow">SKVL-1 · SANDYKID VISUAL LANGUAGE · v0.1 · 2026-11-28</div>
+      <h1>黑白灰的线，加一个有颜色的点。</h1>
+      <p>这是我的个人网站和项目界面共用的一套视觉语言。底子是黑白灰和线条，每个项目只调两个参数：圆角和主色。本页自己就用这套语言排版，拖动顶部的旋钮，页面里的数值、颜色、图标和示例都会实时更新。</p>
+      <div class="meta"><span>适用：个人网站、项目界面、文档页</span><span>名字：SKVL-1</span></div>
+    </header>
+
+    <!-- 1 原则 -->
+    <section class="sec" id="principles">
+      <header><h2><span class="no">1</span>原则</h2><p>遇到规范没写到的情况，按这四条判断。</p></header>
+      <div class="principles">
+        <div class="frame principle"><span class="ic" data-i="graph"></span><b>线加一个点</b><p>界面由黑白灰的线和留白组成。颜色集中成一个点，落在此刻最重要的那一个东西上。</p></div>
+        <div class="frame principle"><span class="ic" data-i="sliders"></span><b>一套语言，两个旋钮</b><p>所有项目共用同一套规则，只调圆角和主色。看得出是一家人，又各有各的样子。</p></div>
+        <div class="frame principle"><span class="ic" data-i="grid"></span><b>先形状，后颜色</b><p>状态和层级先靠形状、线型、位置区分。去掉颜色，界面照样能用。</p></div>
+        <div class="frame principle"><span class="ic" data-i="play"></span><b>只为变化而动</b><p>动效只表达状态变化和流动，不做装饰。时长固定，保证看得清。</p></div>
+      </div>
+    </section>
+
+    <!-- 2 旋钮 -->
+    <section class="sec" id="knobs">
+      <header><h2><span class="no">2</span>两个旋钮</h2><p>每个项目只需要决定这两个参数，其他都由规则推出来。</p></header>
+      <h3><span class="no">2.1</span>圆角（0–100）</h3>
+      <div class="prose">
+        <p>圆角是整套形状语言的一个参数，不只是 CSS 的 border-radius。它同时决定拐角、状态点、连线、线头、图表曲线和动效的质感。圆角只管结构性的拐角，有固定几何的形状不跟着变（见 6.3）。</p>
+      </div>
+      <div class="frame tbl">
+        <table>
+          <thead><tr><th>Token / 规则</th><th>算法</th><th>当前值</th><th>用在</th></tr></thead>
+          <tbody>
+            <tr><td><code>--vl-r-xs</code></td><td>圆角 × 4px</td><td data-calc="4">—</td><td>色块、小标记</td></tr>
+            <tr><td><code>--vl-r-sm</code></td><td>圆角 × 8px</td><td data-calc="8">—</td><td>输入框、分段控件、提示条</td></tr>
+            <tr><td><code>--vl-r-md</code></td><td>圆角 × 16px</td><td data-calc="16">—</td><td>卡片、面板、外框</td></tr>
+            <tr><td><code>--vl-r-pill</code></td><td>圆角 × 20px</td><td data-calc="20">—</td><td>按钮、标签</td></tr>
+            <tr><td><code>--vl-r-dot</code></td><td>圆角 × 50%</td><td data-calc="dot">—</td><td>状态点：0 是方点，100 是圆点</td></tr>
+            <tr><td>节点框</td><td>圆角 × 框高 / 2</td><td>—</td><td>流程图节点</td></tr>
+            <tr><td>连线拐角</td><td>圆角 × 16px</td><td data-calc="16">—</td><td>流程图连线</td></tr>
+            <tr><td>线头与接头</td><td>圆角 &gt; 15 用圆头圆接头，否则平头尖接头</td><td id="joinOut">—</td><td>所有描边</td></tr>
+            <tr><td>图表曲线</td><td>平滑度 = 圆角</td><td id="smoothOut">—</td><td>折线图</td></tr>
+            <tr><td>动效质感</td><td>缓动曲线随圆角变化（见 8.2）</td><td id="easeKnob">—</td><td>所有动效</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3><span class="no">2.2</span>主色（一个颜色）</h3>
+      <div class="prose">
+        <p>主色可以是任何颜色。辅色不用自己挑，按色相规则自动推出 1–2 个：</p>
+        <ul>
+          <li><b>互补</b>：色相 +180°，得到 1 个辅色。对比最强。</li>
+          <li><b>分裂互补</b>：色相 +150° 和 +210°，得到 2 个辅色。对比强但不刺眼，默认用这个。</li>
+          <li><b>三角</b>：色相 +120° 和 +240°，得到 2 个辅色。更活泼。</li>
+        </ul>
+        <p>计算在 OKLCH 色彩空间里进行：辅色的彩度取主色的 0.9 倍（限制在 0.07–0.17），明度限制在 0.60–0.78，保证几种颜色看起来分量相当。</p>
+      </div>
+    </section>
+
+    <!-- 3 颜色 -->
+    <section class="sec" id="color">
+      <header><h2><span class="no">3</span>颜色</h2><p>灰阶固定；主色、辅色由旋钮决定；警示色固定，只在出错时出现。</p></header>
+      <h3><span class="no">3.1</span>灰阶</h3>
+      <div class="frame tbl">
+        <table>
+          <thead><tr><th>Token</th><th>浅色</th><th>深色</th><th>用在</th></tr></thead>
+          <tbody>
+            <tr><td><code>--vl-bg</code></td><td><span class="chip"><i style="background:#f4f5f5"></i>#F4F5F5</span></td><td><span class="chip"><i style="background:#111213"></i>#111213</span></td><td>页面底色</td></tr>
+            <tr><td><code>--vl-surface</code></td><td><span class="chip"><i style="background:#ffffff"></i>#FFFFFF</span></td><td><span class="chip"><i style="background:#191b1c"></i>#191B1C</span></td><td>卡片、面板、输入框底色</td></tr>
+            <tr><td><code>--vl-fg</code></td><td><span class="chip"><i style="background:#161718"></i>#161718</span></td><td><span class="chip"><i style="background:#e9ebec"></i>#E9EBEC</span></td><td>正文、主线条、实心按钮</td></tr>
+            <tr><td><code>--vl-muted</code></td><td><span class="chip"><i style="background:#6a6f73"></i>#6A6F73</span></td><td><span class="chip"><i style="background:#959b9f"></i>#959B9F</span></td><td>说明文字、次要线条</td></tr>
+            <tr><td><code>--vl-line</code></td><td><span class="chip"><i style="background:#cdd1d3"></i>#CDD1D3</span></td><td><span class="chip"><i style="background:#3a3e41"></i>#3A3E41</span></td><td>边框、控件描边</td></tr>
+            <tr><td><code>--vl-line-soft</code></td><td><span class="chip"><i style="background:#e5e8e9"></i>#E5E8E9</span></td><td><span class="chip"><i style="background:#25282a"></i>#25282A</span></td><td>分隔线、表格行线</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">灰色带一点点冷调，不用纯中性灰。深色主题不是简单反色，每个值单独定过。</p>
+
+      <h3><span class="no">3.2</span>主色与辅色（当前参数）</h3>
+      <p class="note">每种颜色有两种用法：<b>标记色</b>用来填点和块，<b>文字色</b>用于文字和细线。文字色会自动调整明度，保证浅色、深色背景上都看得清。</p>
+      <div class="frame tbl" id="accentTable"></div>
+
+      <h3><span class="no">3.3</span>怎么用</h3>
+      <div class="dd">
+        <div class="frame"><h4><span data-i="check"></span>要</h4><ul>
+          <li>主色只给“此刻最重要的那一个”：运行中的状态、当前选中项、最新数据点、标志上的点。</li>
+          <li>主色以点、细线、下划线出现。</li>
+          <li>辅色 1 给需要留意但不是主角的状态，比如等待。</li>
+          <li>辅色 2 给图表里的对照线、参考值。</li>
+          <li>一屏里主色占的面积控制在 5% 以内。</li>
+        </ul></div>
+        <div class="frame"><h4><span data-i="close"></span>不要</h4><ul>
+          <li>用主色铺大面积背景，或者做正文颜色。</li>
+          <li>用渐变、半透明叠色制造“高级感”。</li>
+          <li>为了好看给装饰元素上主色。</li>
+          <li>同一屏出现多个主色焦点，除非它们是同一类状态（比如两个同时在运行的 Loop）。</li>
+        </ul></div>
+      </div>
+
+      <h3><span class="no">3.4</span>语义色</h3>
+      <div class="prose">
+        <p>状态主要靠形状区分（见 9.2），所以语义色只需要一个：<b>警示红</b>，只用于失败和错误。成功不用绿色，用墨色实心表示“完成”。</p>
+        <p>如果主色本身接近红色（色相相差不到 40°），“失败”就和“运行中”撞色了。这时警示红自动改用墨色，靠叉形和文字区分。</p>
+      </div>
+      <div class="frame tbl">
+        <table>
+          <thead><tr><th>Token</th><th>浅色 标记 / 文字</th><th>深色 标记 / 文字</th><th>当前状态</th></tr></thead>
+          <tbody><tr>
+            <td><code>--vl-danger</code><br><code>--vl-danger-ink</code></td>
+            <td><span class="chip"><i style="background:#d7372b"></i>#D7372B</span><br><span class="chip"><i style="background:#b8291f"></i>#B8291F</span></td>
+            <td><span class="chip"><i style="background:#ff6b5e"></i>#FF6B5E</span><br><span class="chip"><i style="background:#ff8a80"></i>#FF8A80</span></td>
+            <td id="dangerOut">—</td>
+          </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4 字体 -->
+    <section class="sec" id="type">
+      <header><h2><span class="no">4</span>字体</h2><p>IBM Plex Sans 负责英文和数字，思源黑体负责中文，数据和代码用同一家族的 IBM Plex Mono。</p></header>
+      <h3><span class="no">4.1</span>字体组合</h3>
+      <div class="frame tbl">
+        <table>
+          <thead><tr><th>Token</th><th>字体栈</th><th>用在</th></tr></thead>
+          <tbody>
+            <tr><td><code>--vl-font-sans</code></td><td>IBM Plex Sans, Noto Sans SC（思源黑体）, PingFang SC, sans-serif</td><td>所有界面文字</td></tr>
+            <tr><td><code>--vl-font-mono</code></td><td>IBM Plex Mono, ui-monospace, Menlo</td><td>代码、ID、参数、技术标签</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3><span class="no">4.2</span>字号阶梯</h3>
+      <div class="frame tbl">
+        <table>
+          <thead><tr><th>Token</th><th>字号 / 行高 / 字重</th><th>用在</th><th>样张</th></tr></thead>
+          <tbody>
+            <tr class="scale-row"><td><code>--vl-text-3xl</code></td><td>40 / 1.2 / 500</td><td>展示标题，一页最多一个</td><td style="font-size:40px;line-height:1.2;font-weight:500">表达 Aa</td></tr>
+            <tr class="scale-row"><td><code>--vl-text-2xl</code></td><td>28 / 1.3 / 500</td><td>页面标题</td><td style="font-size:28px;line-height:1.3;font-weight:500">pa-agent 运行看板</td></tr>
+            <tr class="scale-row"><td><code>--vl-text-xl</code></td><td>22 / 1.35 / 500</td><td>区块标题</td><td style="font-size:22px;font-weight:500">第 1 步骨架已验收</td></tr>
+            <tr class="scale-row"><td><code>--vl-text-lg</code></td><td>18 / 1.4 / 500</td><td>小标题、卡片标题</td><td style="font-size:18px;font-weight:500">Loop B · 写作</td></tr>
+            <tr class="scale-row"><td><code>--vl-text-md</code></td><td>15 / 1.7 / 400</td><td>正文</td><td style="font-size:15px">API 循环、独立的 Gate 和终端对话都已就绪。</td></tr>
+            <tr class="scale-row"><td><code>--vl-text-sm</code></td><td>13 / 1.6 / 400</td><td>辅助文字、表格</td><td style="font-size:13px">最近 20 次回复用时</td></tr>
+            <tr class="scale-row"><td><code>--vl-text-xs</code></td><td>12 / 1.5 / 400</td><td>标签、说明、表头</td><td style="font-size:12px;color:var(--vl-muted)">示例数据 · 2026-11-28 14:32</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3><span class="no">4.3</span>排版规则</h3>
+      <div class="prose"><ul>
+        <li>字重只用 400 和 500，600 只在极少数需要强调的数字上用。不用斜体强调。</li>
+        <li>中文和英文、数字之间加一个空格：“第 1 步”“接入 pi”。中文语境里用全角标点。</li>
+        <li>会上下对齐的数字一律用等宽数字（<code>font-variant-numeric: tabular-nums</code>）。</li>
+        <li>正文每行不超过约 40 个汉字（约 680px）。</li>
+        <li>技术名词、ID、参数用等宽字体：<code>loop.run()</code>、<code>#12</code>。</li>
+      </ul></div>
+    </section>
+
+    <!-- 5 间距与布局 -->
+    <section class="sec" id="space">
+      <header><h2><span class="no">5</span>间距与布局</h2><p>以 4px 为单位。留白是这套语言的主要材料之一，宁松勿挤。</p></header>
+      <h3><span class="no">5.1</span>间距阶梯</h3>
+      <div class="frame tbl">
+        <table>
+          <thead><tr><th>Token</th><th>值</th><th>用在</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><code>--vl-space-1</code></td><td>4px</td><td>图标和文字之间</td><td><span class="space-bar" style="width:4px"></span></td></tr>
+            <tr><td><code>--vl-space-2</code></td><td>8px</td><td>同一组内的元素</td><td><span class="space-bar" style="width:8px"></span></td></tr>
+            <tr><td><code>--vl-space-3</code></td><td>12px</td><td>卡片之间、控件之间</td><td><span class="space-bar" style="width:12px"></span></td></tr>
+            <tr><td><code>--vl-space-4</code></td><td>16px</td><td>卡片内边距（紧凑）、页面最小边距</td><td><span class="space-bar" style="width:16px"></span></td></tr>
+            <tr><td><code>--vl-space-5</code></td><td>24px</td><td>卡片内边距（常规）、栅格间距</td><td><span class="space-bar" style="width:24px"></span></td></tr>
+            <tr><td><code>--vl-space-6</code></td><td>32px</td><td>小节之间</td><td><span class="space-bar" style="width:32px"></span></td></tr>
+            <tr><td><code>--vl-space-7</code></td><td>48px</td><td>区块之间</td><td><span class="space-bar" style="width:48px"></span></td></tr>
+            <tr><td><code>--vl-space-8</code></td><td>64px</td><td>页面大段之间</td><td><span class="space-bar" style="width:64px"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3><span class="no">5.2</span>布局</h3>
+      <div class="frame tbl">
+        <table>
+          <thead><tr><th>项目</th><th>规则</th></tr></thead>
+          <tbody>
+            <tr><td>页面最大宽度</td><td>网站内容 1120px；项目界面可以铺满，但正文段落仍不超过 680px</td></tr>
+            <tr><td>页面边距</td><td>至少 16px；宽屏 24–48px</td></tr>
+            <tr><td>栅格</td><td>宽屏 12 栏、间距 24px；760px 以下改为单栏</td></tr>
+            <tr><td>控件高度</td><td>常规 36px，紧凑 32px</td></tr>
+            <tr><td>表格行高</td><td>常规 40px，紧凑 32px（数据密集的看板用紧凑）</td></tr>
+            <tr><td>层级</td><td>不用投影。层级靠边框、底色（bg 与 surface）和留白区分</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6 形状与线 -->
+    <section class="sec" id="shape">
+      <header><h2><span class="no">6</span>形状与线</h2><p>线是这套语言的骨架。线宽只有三种，圆角按 2.1 的换算走。</p></header>
+      <h3><span class="no">6.1</span>线宽</h3>
+      <div class="frame tbl">
+        <table>
+          <thead><tr><th>Token</th><th>值</th><th>用在</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><code>--vl-border</code></td><td>1px</td><td>边框、分隔线、表格线</td><td><svg width="80" height="10"><path d="M0 5 H80" class="ln" stroke-width="1"/></svg></td></tr>
+            <tr><td><code>--vl-stroke-icon</code></td><td>1.5px</td><td>图标、状态点、控件描边、下划线</td><td><svg width="80" height="10"><path d="M0 5 H80" class="ln" stroke-width="1.5"/></svg></td></tr>
+            <tr><td><code>--vl-stroke-active</code></td><td>1.75px</td><td>当前或运行中的节点框</td><td><svg width="80" height="10"><path d="M0 5 H80" class="acln" stroke-width="1.75"/></svg></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3><span class="no">6.2</span>线型</h3>
+      <div class="prose"><ul>
+        <li>实线：已经存在、已经发生的东西。</li>
+        <li>虚线（3 / 3）：还没发生、待定、未开始的东西。</li>
+        <li>不用点线和双线。</li>
+      </ul></div>
+      <h3><span class="no">6.3</span>固定几何</h3>
+      <div class="prose">
+        <p>有些形状本身就带着意思，圆角旋钮不改变它们：</p>
+        <ul>
+          <li>永远是圆：放大镜的镜片、头像的头、时钟的表盘。</li>
+          <li>永远是直角：乐高砖和它的凸点（lego-lab 相关的一切）。</li>
+        </ul>
+        <p>新增图形时先问一句：这个形状是“结构”还是“实物”？结构跟着旋钮变，实物保持它本来的样子。</p>
+      </div>
+    </section>
+
+    <!-- 7 图标 -->
+    <section class="sec" id="icons">
+      <header><h2><span class="no">7</span>图标</h2><p>24 × 24 网格，线宽 1.5，拐角和线头跟着圆角变。最多一个主色点。</p></header>
+      <div class="frame"><div class="icons" id="iconGrid"></div></div>
+      <h3><span class="no">7.1</span>画新图标的检查清单</h3>
+      <div class="prose"><ol>
+        <li>放在 24 × 24 网格里，主体落在中间 18 × 18 的区域内。</li>
+        <li>只用描边，线宽 1.5，不用实心填充（主色点除外）。</li>
+        <li>拐角用圆角换算（圆角 × 1.5–7.5px，看拐角大小），线头和接头按 2.1 的规则。</li>
+        <li>判断有没有固定几何（见 6.3）。</li>
+        <li>主色点只在表达“新的”或“当前的”时才加，最多一个，形状跟着状态点走。</li>
+        <li>在 16px 下检查还认不认得出来。</li>
+      </ol></div>
+      <h3><span class="no">7.2</span>项目符号</h3>
+      <p class="note">每个项目一个符号，比功能图标大（通常 32–64px），带一个主色点。点的位置有含义。</p>
+      <div class="demo-grid">
+        <div class="card"><div class="top"><span data-g="loop"></span><b>pa-loop</b></div><p>一个循环。主色点是正在执行的那一步。</p></div>
+        <div class="card"><div class="top"><span data-g="agent"></span><b>pa-agent</b></div><p>四个抽象围着调度核心。主色点是当前在用的 Client。</p></div>
+        <div class="card"><div class="top"><span data-g="lego"></span><b>lego-lab</b></div><p>一块砖，固定直角。主色点是刚放上去的那颗凸点。</p></div>
+      </div>
+    </section>
+
+    <!-- 8 动效 -->
+    <section class="sec" id="motion">
+      <header><h2><span class="no">8</span>动效</h2><p>时长按动作类型固定，保证看得清；圆角只改变动作的质感。</p></header>
+      <h3><span class="no">8.1</span>时长</h3>
+      <div class="frame tbl">
+        <table>
+          <thead><tr><th>Token</th><th>值</th><th>用在</th></tr></thead>
+          <tbody>
+            <tr><td><code>--vl-dur-state</code></td><td>320ms</td><td>颜色、填充、开关、悬停等状态变化</td></tr>
+            <tr><td><code>--vl-dur-pop</code></td><td>420ms</td><td>状态点切换时的弹出</td></tr>
+            <tr><td><code>--vl-dur-draw</code></td><td>600ms / 段</td><td>新内容出现时的描线，段与段间隔 320ms</td></tr>
+            <tr><td><code>--vl-dur-flow</code></td><td>1500ms</td><td>数据沿连线流动</td></tr>
+            <tr><td><code>--vl-dur-breath</code></td><td>2400ms / 周期</td><td>运行中的主色点呼吸</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3><span class="no">8.2</span>质感（由圆角决定）</h3>
+      <div class="frame tbl">
+        <table>
+          <thead><tr><th>圆角</th><th>质感</th><th>缓动曲线</th><th>特别行为</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>果断</td><td><code>cubic-bezier(.65, 0, .35, 1)</code></td><td>流动的点在每个拐角停 120ms；呼吸改为闪烁</td></tr>
+            <tr><td>50</td><td>顺滑</td><td><code>cubic-bezier(.25, .8, .25, 1)</code></td><td>—</td></tr>
+            <tr><td>100</td><td>柔和</td><td><code>cubic-bezier(.34, 1.56, .64, 1)</code></td><td>弹出时冲过一点再回稳</td></tr>
+            <tr><td id="motionNowR">当前</td><td id="motionNowMood">—</td><td><code id="motionNowEase">—</code></td><td>中间值在相邻两档之间线性插值</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3><span class="no">8.3</span>四种动作</h3>
+      <div class="demos">
+        <div class="frame mdemo"><div class="stage" id="dDraw"></div><div class="foot"><span>描线出现</span><button type="button" class="mini" data-replay="draw">重播</button></div></div>
+        <div class="frame mdemo"><div class="stage" id="dFlow"></div><div class="foot"><span>沿线流动</span><button type="button" class="mini" data-replay="flow">重播</button></div></div>
+        <div class="frame mdemo"><div class="stage" id="dBreath"></div><div class="foot"><span>运行呼吸</span><button type="button" class="mini" data-replay="breath">重播</button></div></div>
+        <div class="frame mdemo"><div class="stage"><div class="state-stage"><i class="mk todo" id="stMk"></i><span id="stLb">未开始</span></div></div><div class="foot"><span>状态切换</span><button type="button" class="mini" id="stNext">下一个</button></div></div>
+      </div>
+      <h3><span class="no">8.4</span>规则</h3>
+      <div class="prose"><ul>
+        <li>动效只在状态变化时出现。“运行中”的呼吸是唯一的循环动画。</li>
+        <li>不做入场动画堆叠、视差、悬停放大、装饰性的循环。</li>
+        <li>系统开了“减少动态效果”时，所有动效时长归零，呼吸停止。</li>
+      </ul></div>
+    </section>
+
+    <!-- 9 组件 -->
+    <section class="sec" id="components">
+      <header><h2><span class="no">9</span>组件</h2><p>先列项目里最常用的一批。每个组件都只用上面的 token，没有例外。</p></header>
+
+      <h3><span class="no">9.1</span>按钮与链接</h3>
+      <div class="frame demo-box">
+        <div class="row">
+          <button type="button" class="btn solid">新建实验</button>
+          <button type="button" class="btn"><span data-i="download"></span>导出</button>
+          <button type="button" class="btn quiet">取消</button>
+          <button type="button" class="btn danger"><span data-i="close"></span>删除记录</button>
+          <a class="lnk" tabindex="0">查看完整记录</a>
+        </div>
+      </div>
+      <div class="prose"><ul>
+        <li>主按钮：墨色实心，前面带一个主色点。一屏最多一个。</li>
+        <li>次按钮：墨色描边。更次要的用浅灰描边。</li>
+        <li>危险操作：警示色描边和文字，不用实心红。</li>
+        <li>链接：正文色加主色下划线。</li>
+      </ul></div>
+
+      <h3><span class="no">9.2</span>状态</h3>
+      <div class="frame tbl">
+        <table>
+          <thead><tr><th>状态</th><th>标记</th><th>标签</th><th>形状</th><th>颜色</th></tr></thead>
+          <tbody>
+            <tr><td>完成</td><td><i class="mk lg done"></i></td><td><span class="tag"><i class="mk done"></i>完成</span></td><td>实心</td><td>墨色</td></tr>
+            <tr><td>运行中</td><td><i class="mk lg run"></i></td><td><span class="tag run"><i class="mk run"></i>运行中</span></td><td>实心加外环，会呼吸</td><td>主色</td></tr>
+            <tr><td>等待</td><td><i class="mk lg wait"></i></td><td><span class="tag wait"><i class="mk wait"></i>等待</span></td><td>空心</td><td>辅色 1</td></tr>
+            <tr><td>未开始</td><td><i class="mk lg todo"></i></td><td><span class="tag todo"><i class="mk todo"></i>未开始</span></td><td>虚线空心</td><td>灰</td></tr>
+            <tr><td>失败</td><td><i class="mk lg fail"></i></td><td><span class="tag fail"><i class="mk fail"></i>失败</span></td><td>带叉</td><td>警示色</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">五种状态的形状都不一样，去掉颜色也能分清。</p>
+
+      <h3><span class="no">9.3</span>表单</h3>
+      <div class="demo-grid">
+        <div class="frame demo-box">
+          <h4>输入框</h4>
+          <label class="field">实验名称<input class="in" id="f1" value="visual-language"><span class="hint">只用小写字母和连字符</span></label>
+          <label class="field">运行命令<input class="in err" id="f2" value="pytest -q tests/"><span class="hint err">找不到 tests/ 目录，请检查路径</span></label>
+        </div>
+        <div class="frame demo-box">
+          <h4>勾选与开关</h4>
+          <div class="checks">
+            <label><input type="checkbox" id="c1" checked>只看进行中</label>
+            <label><input type="checkbox" id="c2">显示已归档</label>
+          </div>
+          <label class="tg"><input type="checkbox" id="t1" checked>实时刷新</label>
+          <h4>分段控件</h4>
+          <div class="seg" id="segDemo"><button type="button" aria-pressed="true">全部</button><button type="button" aria-pressed="false">运行中</button><button type="button" aria-pressed="false">失败</button></div>
+        </div>
+      </div>
+
+      <h3><span class="no">9.4</span>导航与提示</h3>
+      <div class="demo-grid">
+        <div class="frame demo-box">
+          <h4>标签页</h4>
+          <div class="tabs" id="tabsDemo"><span class="on">记录</span><span>Loop</span><span>Client</span></div>
+          <h4>当前项用主色下划线，其他用灰色文字。</h4>
+        </div>
+        <div class="frame demo-box">
+          <h4>提示条</h4>
+          <div class="msg"><span data-i="message"></span><div><b>有 2 条新记录</b><br>Loop B 写回了结果，Gate 正在检查。</div></div>
+          <div class="msg err"><span data-i="close"></span><div><b>Gate 拒绝了这次回复</b><br>回复里缺少引用来源。补上来源后重新提交。</div></div>
+        </div>
+      </div>
+
+      <h3><span class="no">9.5</span>卡片与表格</h3>
+      <div class="demo-grid">
+        <div class="card">
+          <div class="top"><span data-g="agent"></span><div><b>pa-agent</b></div></div>
+          <p>四个抽象能否撑起事件驱动、并行、可学习的 Agent。</p>
+          <div class="foot"><span class="tag run"><i class="mk run"></i>进行中</span><span>更新于 11-28</span></div>
+        </div>
+        <div class="frame tbl">
+          <table>
+            <thead><tr><th>记录</th><th>节点</th><th>状态</th><th style="text-align:right">用时</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">#12</td><td>Loop B · 写作</td><td><span class="row" style="gap:8px"><i class="mk run"></i>运行中</span></td><td class="n">12.4s</td></tr>
+              <tr><td class="mono">#11</td><td>Gate</td><td><span class="row" style="gap:8px"><i class="mk wait"></i>等待</span></td><td class="n">—</td></tr>
+              <tr><td class="mono">#10</td><td>Loop A · 检索</td><td><span class="row" style="gap:8px"><i class="mk done"></i>完成</span></td><td class="n">3.8s</td></tr>
+              <tr><td class="mono">#08</td><td>Client · pi</td><td><span class="row" style="gap:8px"><i class="mk fail"></i>失败</span></td><td class="n">0.9s</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="note">卡片只在需要把一块内容当作独立对象时用，不要所有东西都套框。表格不画竖线，行线用 line-soft。</p>
+
+      <h3><span class="no">9.6</span>流程图与图表</h3>
+      <div class="demo-grid">
+        <div class="frame demo-box"><h4>流程图（示例数据）</h4><div id="dag" style="overflow-x:auto"></div></div>
+        <div class="frame demo-box"><h4>折线图：最新点用主色，对照线用辅色 2 虚线</h4><div id="spark"></div></div>
+      </div>
+      <div class="prose"><ul>
+        <li>流程图节点框的圆角、连线拐角都按 2.1 换算。运行中的节点框用主色文字色、1.75px。</li>
+        <li>图表只画线，不画面积填充和渐变。网格线用 line-soft，能省就省。</li>
+      </ul></div>
+    </section>
+
+    <!-- 10 项目预设 -->
+    <section class="sec" id="presets">
+      <header><h2><span class="no">10</span>项目预设</h2><p>每个项目的那组参数。点卡片可以把它应用到本页。这些是初始建议，用的时候可以再调。</p></header>
+      <div class="presets-grid" id="presetGrid"></div>
+    </section>
+
+    <!-- 11 无障碍 -->
+    <section class="sec" id="a11y">
+      <header><h2><span class="no">11</span>无障碍</h2><p>主色可以随便选，所以对比度要按当前参数实时检查。</p></header>
+      <div class="frame tbl" id="contrastTable"></div>
+      <div class="prose"><ul>
+        <li>文字和背景的对比度至少 4.5:1；图形标记至少 3:1。标记色不够 3:1 时（比如柠黄），标记必须带文字色描边，运行中的外环就是为此设计的。</li>
+        <li>不只靠颜色传达信息：状态都有不同形状，错误都有文字说明。</li>
+        <li>所有可操作元素都有可见的焦点框（主色文字色，2px）。</li>
+        <li>尊重“减少动态效果”设置（见 8.4）。</li>
+      </ul></div>
+    </section>
+
+    <!-- 12 交给 AI -->
+    <section class="sec" id="ai">
+      <header><h2><span class="no">12</span>交给 AI</h2><p>让 AI 给项目做界面时，把下面这段连同项目参数一起交给它。会随旋钮更新。</p></header>
+      <div class="frame ai-block">
+        <button type="button" class="mini copy" id="copyAi">复制</button>
+        <pre id="aiText"></pre>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="/skvl/vl.js"></script>
+<script>
+/* 所有计算都来自 kit/vl.js，本页只负责展示 */
+const { hexToOklch, oklchToHex, clamp, MODES, MODE_NAME, family, derive, lum, contrast, DANGER, DANGER_HUE, INK,
+  T, motion, moodShort, bezier, f1, joins, corner, elbow, poly, box, smooth, rect, node, ICONS, ICON, iconSvg, G } = VL;
+const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= 状态 ================= */
+const PRESET_COLORS = [{ n: '朱红', v: '#e8432a' }, { n: '钴蓝', v: '#2f55e4' }, { n: '柠黄', v: '#f2c100' }, { n: '青绿', v: '#0f9b83' }, { n: '品红', v: '#d2337f' }];
+const PROJECTS = [
+  { name: 'pa-loop', g: 'loop', r: 0, hex: '#e8432a', mode: 'comp', note: '锐利、直接' },
+  { name: 'pa-agent', g: 'agent', r: 0.35, hex: '#2f55e4', mode: 'split', note: '克制、清楚' },
+  { name: 'lego-lab', g: 'lego', r: 0.9, hex: '#f2c100', mode: 'triad', note: '圆润、像玩具' },
+  { name: 'sandykid', g: 'logo', r: 0.35, hex: '#3659b5', mode: 'split', note: '个人主页' }
+];
+const KEY = 'skvl-spec-sandykid';
+let state = { r: 0.35, hex: '#3659b5', mode: 'split', theme: 'system' };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.hex) state = Object.assign(state, s); } catch (e) {}
+let M = motion(state.r), D = derive(state.hex, state.mode);
+
+const { hueGap, DANGER_MIN_GAP } = VL;
+function setVars(el, d, r) {
+  const st = el.style, s1 = d.s[0], s2 = d.s[1] || d.s[0];
+  st.setProperty('--vl-radius', r);
+  const conflict = hueGap(d.hue, DANGER_HUE) < DANGER_MIN_GAP;
+  [['accent', d.p], ['second', s1], ['third', s2], ['danger', conflict ? INK : DANGER]].forEach(([k, c]) => {
+    st.setProperty(`--${k}-l`, c.markL); st.setProperty(`--${k}-ink-l`, c.inkL);
+    st.setProperty(`--${k}-d`, c.markD); st.setProperty(`--${k}-ink-d`, c.inkD);
+  });
+  return conflict;
+}
+
+/* ================= 渲染 ================= */
+const cell = h => `<span class="chip"><i style="background:${h}"></i>${h.toUpperCase()}</span>`;
+function renderTables(conflict) {
+  const rows = [['主色', '--vl-accent', D.p]].concat(D.s.map((c, i) => [`辅色 ${i + 1}`, i ? '--vl-third' : '--vl-second', c]));
+  document.getElementById('accentTable').innerHTML = `<table><thead><tr><th>颜色</th><th>Token</th><th>标记 · 浅</th><th>文字 · 浅</th><th>标记 · 深</th><th>文字 · 深</th></tr></thead><tbody>
+    ${rows.map(([n, t, c]) => `<tr><td>${n}</td><td><code>${t}</code><br><code>${t}-ink</code></td><td>${cell(c.markL)}</td><td>${cell(c.inkL)}</td><td>${cell(c.markD)}</td><td>${cell(c.inkD)}</td></tr>`).join('')}
+    ${D.s.length === 1 ? `<tr><td>辅色 2</td><td><code>--vl-third</code></td><td colspan="4" style="color:var(--vl-muted)">互补规则只有一个辅色，--vl-third 沿用辅色 1</td></tr>` : ''}
+  </tbody></table>`;
+  const gap = Math.round(hueGap(D.hue, DANGER_HUE));
+  document.getElementById('dangerOut').innerHTML = conflict
+    ? `主色色相与警示红只差 ${gap}°，<b>已改用墨色</b>，靠叉形和文字区分`
+    : `主色色相与警示红相差 ${gap}°，正常使用警示红`;
+  // 对比度
+  const S_L = '#ffffff', S_D = '#191b1c';
+  const chk = (v, min) => `${v.toFixed(1)} : 1 ${v >= min ? '<span style="color:var(--vl-muted)">达标</span>' : '<b style="color:var(--vl-danger-ink)">偏低</b>'}`;
+  const crow = (n, c) => `<tr><td>${n}</td><td>${chk(contrast(c.inkL, S_L), 4.5)}</td><td>${chk(contrast(c.inkD, S_D), 4.5)}</td><td>${chk(contrast(c.markL, S_L), 3)}${contrast(c.markL, S_L) < 3 ? '，需描边' : ''}</td><td>${chk(contrast(c.markD, S_D), 3)}</td></tr>`;
+  document.getElementById('contrastTable').innerHTML = `<table><thead><tr><th>颜色</th><th>文字色 · 浅（≥4.5）</th><th>文字色 · 深（≥4.5）</th><th>标记色 · 浅（≥3）</th><th>标记色 · 深（≥3）</th></tr></thead><tbody>
+    ${crow('主色', D.p)}${D.s.map((c, i) => crow(`辅色 ${i + 1}`, c)).join('')}${crow('警示色', conflict ? INK : DANGER)}
+    <tr><td>正文 / 说明文字</td><td>${chk(contrast('#161718', S_L), 4.5)} / ${chk(contrast('#6a6f73', S_L), 4.5)}</td><td>${chk(contrast('#e9ebec', S_D), 4.5)} / ${chk(contrast('#959b9f', S_D), 4.5)}</td><td colspan="2" style="color:var(--vl-muted)">固定灰阶</td></tr>
+  </tbody></table>`;
+}
+function renderKnobTable() {
+  const r = state.r;
+  document.querySelectorAll('[data-calc]').forEach(td => { const v = td.dataset.calc; td.textContent = v === 'dot' ? `${Math.round(r * 50)}%` : `${f1(r * +v)}px`; });
+  document.getElementById('joinOut').textContent = r > 0.15 ? '圆头、圆接头' : '平头、尖接头';
+  document.getElementById('smoothOut').textContent = r < 0.05 ? '折线' : `平滑 ${Math.round(r * 100)}%`;
+  document.getElementById('easeKnob').textContent = moodShort(r);
+  document.getElementById('motionNowR').textContent = `当前 ${Math.round(r * 100)}`;
+  document.getElementById('motionNowMood').textContent = moodShort(r);
+  document.getElementById('motionNowEase').textContent = M.css;
+}
+function renderIcons() {
+  const r = state.r;
+  document.getElementById('iconGrid').innerHTML = ICONS.map(([k, n, , fx]) => `<div>${iconSvg(k, r)}<span>${n}${fx ? ' · 固定' : ''}</span></div>`).join('');
+  document.querySelectorAll('[data-i]').forEach(el => { el.innerHTML = iconSvg(el.dataset.i, r); });
+  document.querySelectorAll('[data-g]').forEach(el => { el.innerHTML = G[el.dataset.g](r); });
+}
+function renderDag() {
+  const r = state.r, W = 112, H = 34;
+  const N = [{ x: 16, y: 83, t: '用户消息', s: 'done' }, { x: 172, y: 28, t: 'Loop A · 检索', s: 'done' }, { x: 172, y: 138, t: 'Loop B · 写作', s: 'run' }, { x: 328, y: 83, t: 'Gate', s: 'wait' }, { x: 474, y: 83, t: '回复', s: 'todo' }];
+  const cy = n => n.y + H / 2;
+  const E = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]].map(([a, b]) => {
+    const A = N[a], B = N[b], x1 = A.x + W, x2 = B.x;
+    const pts = cy(A) === cy(B) ? [[x1, cy(A)], [x2, cy(B)]] : [[x1, cy(A)], [(x1 + x2) / 2, cy(A)], [(x1 + x2) / 2, cy(B)], [x2, cy(B)]];
+    return `<path d="${elbow(pts, r * 16)}" class="lnm" ${N[b].s === 'todo' || N[a].s === 'run' ? 'stroke-dasharray="3 3"' : ''}/>`;
+  }).join('');
+  const nodes = N.map(n => {
+    const bx = { done: 'ln', run: 'acln', wait: 's1ln', todo: 'lnm' }[n.s], dt = { done: 'fgf', run: 'ac', wait: 's1ln nd', todo: 'lnm nd' }[n.s];
+    const dash = n.s === 'todo' ? 'stroke-dasharray="3 3"' : '';
+    return `<path d="${box(n.x, n.y, W, H, r * H / 2)}" class="${bx} nd" stroke-width="${n.s === 'run' ? 1.75 : 1.25}" ${dash}/>
+      ${rect(n.x + 12, cy(n) - 4, 8, 8, r * 4, dt + (n.s === 'run' ? ' breath' : ''))}
+      <text x="${n.x + 28}" y="${cy(n) + 4}" class="${n.s === 'todo' ? 'tm' : 't'}" font-size="12">${n.t}</text>`;
+  }).join('');
+  document.getElementById('dag').innerHTML = `<svg viewBox="0 0 600 200" style="display:block;width:100%;min-width:420px;height:auto" fill="none" stroke-width="1.25" ${joins(r)} font-family="IBM Plex Sans, Noto Sans SC, sans-serif">${E}${nodes}</svg>`;
+  breathe(document.querySelector('#dag .breath'));
+}
+const SERIES = [6.8, 6.1, 5.9, 7.2, 6.4, 5.8, 5.5, 6.0, 5.2, 4.9, 5.4, 4.8, 4.6, 5.1, 4.4, 4.7, 4.3, 4.5, 4.2, 4.1];
+function renderSpark() {
+  const r = state.r, W = 300, H = 80, lo = 3.5, hi = 7.5, y = v => f1(8 + (H - 16) - (v - lo) / (hi - lo) * (H - 16));
+  const pts = SERIES.map((v, i) => [6 + i * (W - 12) / (SERIES.length - 1), y(v)]), last = pts[pts.length - 1];
+  document.getElementById('spark').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;overflow:visible" fill="none" ${joins(r)}>
+    <path d="M0 ${y(5)} H${W}" class="lns" stroke-width="1" stroke-dasharray="1 0" opacity=".6"/>
+    <path d="M0 ${y(6.3)} H${W}" class="s2ln" stroke-width="1.25" stroke-dasharray="4 3"/>
+    <path d="${smooth(pts, r)}" class="ln" stroke-width="1.5"/>
+    ${rect(f1(last[0] - 4), f1(last[1] - 4), 8, 8, r * 4, 'ac')}
+    <text x="${W}" y="${y(6.3) - 6}" class="tm" font-size="10" text-anchor="end" font-family="IBM Plex Mono, monospace">pa-loop 基线 6.3s</text>
+    <text x="${f1(last[0] - 10)}" y="${f1(last[1] + 18)}" class="t" font-size="11" text-anchor="end" font-family="IBM Plex Mono, monospace">4.1s</text>
+  </svg>`;
+}
+
+/* ---------- 动效演示 ---------- */
+const FLOW_PTS = [[72, 60], [100, 60], [100, 26], [140, 26], [140, 60], [168, 60]];
+function renderDemos() {
+  const r = state.r;
+  document.getElementById('dDraw').innerHTML = `<svg viewBox="0 0 240 120" fill="none" stroke-width="1.5" ${joins(r)}>
+    <path class="dr ln" pathLength="1" d="${box(20, 18, 70, 28, r * 14)}"/><path class="dr lnm" pathLength="1" d="M90 32 H150"/>
+    <path class="dr ln" pathLength="1" d="${box(150, 18, 70, 28, r * 14)}"/><path class="dr lnm" pathLength="1" d="${elbow([[55, 46], [55, 88], [150, 88]], r * 14)}"/>
+    <path class="dr acln" pathLength="1" d="${box(150, 74, 70, 28, r * 14)}"/>
+    ${rect(32, 28, 8, 8, r * 4, 'pop fgf')}${rect(162, 28, 8, 8, r * 4, 'pop fgf')}${rect(162, 84, 8, 8, r * 4, 'pop ac')}</svg>`;
+  document.getElementById('dFlow').innerHTML = `<svg viewBox="0 0 240 120" fill="none" stroke-width="1.5" ${joins(r)}>
+    <path d="${box(16, 46, 56, 28, r * 14)}" class="ln nd"/>${rect(28, 56, 8, 8, r * 4, 'fgf')}
+    <path id="flowPath" d="${elbow(FLOW_PTS, r * 14)}" class="lnm"/>
+    <path d="${box(168, 46, 56, 28, r * 14)}" class="acln nd"/>${rect(180, 56, 8, 8, r * 4, 'ac')}<g id="flowLayer"></g></svg>`;
+  document.getElementById('dBreath').innerHTML = `<svg viewBox="0 0 240 120" fill="none" stroke-width="1.5" ${joins(r)} font-family="IBM Plex Sans, Noto Sans SC, sans-serif">
+    <path d="${box(50, 40, 140, 34, r * 17)}" class="acln nd" stroke-width="1.75"/>${rect(62, 53, 8, 8, r * 4, 'ac breath')}
+    <text x="80" y="61" class="t" font-size="12">Loop B · 写作</text>
+    <text x="120" y="96" class="tm" font-size="10" text-anchor="middle" font-family="IBM Plex Mono, monospace">running · 12.4s</text></svg>`;
+}
+function playDraw() {
+  if (RM) return;
+  const paths = document.querySelectorAll('#dDraw .dr'), pops = document.querySelectorAll('#dDraw .pop');
+  paths.forEach((p, i) => { p.style.strokeDasharray = '1'; p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: T.draw, delay: i * T.stagger, easing: M.cssFlat, fill: 'both' }); });
+  pops.forEach((p, i) => p.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: T.pop, delay: (paths.length - 1) * T.stagger + T.draw + i * 160, easing: M.css, fill: 'both' }));
+}
+function flowDot(pathEl, layer, duration, delay, pts) {
+  if (!pathEl || !layer) return;
+  const L = pathEl.getTotalLength(), ease = bezier(...M.flat);
+  let at;
+  if (M.seg && pts && pts.length > 2) {
+    const segs = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+    const tot = segs.reduce((a, b) => a + b, 0), k = L / tot, move = duration - T.corner * (segs.length - 1);
+    let t = 0, acc = 0;
+    const plan = segs.map(s => { const o = { t0: t, d: move * s / tot, l0: acc * k, len: s * k }; t += o.d + T.corner; acc += s; return o; });
+    const end = t - T.corner;
+    at = ms => { if (ms >= end) return null; for (const o of plan) { if (ms < o.t0) return o.l0; if (ms <= o.t0 + o.d) return o.l0 + o.len * ease((ms - o.t0) / o.d); } return L; };
+  } else at = ms => ms >= duration ? null : L * clamp(ease(ms / duration), 0, 1);
+  const d = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  d.setAttribute('width', 7); d.setAttribute('height', 7); d.setAttribute('rx', f1(state.r * 3.5)); d.setAttribute('class', 'ac'); d.style.opacity = 0; layer.appendChild(d);
+  const t0 = performance.now() + delay;
+  const tick = now => { const ms = now - t0; if (ms < 0) { requestAnimationFrame(tick); return; } const len = at(ms); if (len === null || !d.isConnected) { d.remove(); return; } const pt = pathEl.getPointAtLength(len); d.setAttribute('x', f1(pt.x - 3.5)); d.setAttribute('y', f1(pt.y - 3.5)); d.style.opacity = 1; requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+function playFlow() { if (RM) return; const p = document.getElementById('flowPath'), l = document.getElementById('flowLayer'); for (let i = 0; i < 3; i++) flowDot(p, l, T.flow, i * 600, FLOW_PTS); }
+function breathe(el) {
+  if (RM || !el) return;
+  el.getAnimations().forEach(a => a.cancel());
+  if (state.r < 0.15) el.animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 0.3, offset: 0.5 }, { opacity: 0.3, offset: 1 }], { duration: T.breath, iterations: Infinity });
+  else el.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0.3, transform: 'scale(.7)' }], { duration: T.breath / 2, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+}
+function playBreath() { breathe(document.querySelector('#dBreath .breath')); }
+function playAll() { playDraw(); playFlow(); playBreath(); }
+const ST = [['todo', '未开始'], ['wait', '等待'], ['run', '运行中'], ['done', '完成'], ['fail', '失败']];
+let stI = 0;
+document.getElementById('stNext').addEventListener('click', () => {
+  stI = (stI + 1) % ST.length;
+  const mk = document.getElementById('stMk'); mk.className = `mk ${ST[stI][0]}`;
+  document.getElementById('stLb').textContent = ST[stI][1];
+  if (!RM) mk.animate([{ transform: 'scale(.55)' }, { transform: 'scale(1)' }], { duration: T.pop, easing: M.css });
+});
+
+/* ---------- 预设与 AI 文本 ---------- */
+function renderPresets() {
+  const grid = document.getElementById('presetGrid');
+  grid.innerHTML = '';
+  PROJECTS.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pcard tk';
+    b.innerHTML = `<div class="top">${G[p.g](p.r)}<div><b>${p.name}</b><span class="par">圆角 ${Math.round(p.r * 100)} · ${p.hex.toUpperCase()} · ${MODE_NAME[p.mode]}</span></div></div>
+      <div class="row"><span class="tag run"><i class="mk run"></i>运行中</span><span class="tag wait"><i class="mk wait"></i>等待</span><span class="tag"><i class="mk done"></i>完成</span></div>
+      <span class="go">${p.note} · 动效${moodShort(p.r)} · 点击应用到本页</span>`;
+    setVars(b, derive(p.hex, p.mode), p.r);
+    b.addEventListener('click', () => { Object.assign(state, { r: p.r, hex: p.hex, mode: p.mode }); render(); playAll(); });
+    grid.appendChild(b);
+  });
+}
+const aiText = () => VL.aiRules(VL.tokens({ radius: Math.round(state.r * 100), accent: state.hex, mode: state.mode }));
+
+/* ---------- 总渲染 ---------- */
+function render() {
+  const root = document.documentElement;
+  M = motion(state.r); D = derive(state.hex, state.mode);
+  const conflict = setVars(root, D, state.r);
+  root.style.setProperty('--vl-ease', M.css);
+  if (RM) ['state', 'pop'].forEach(k => root.style.setProperty(`--vl-dur-${k}`, '0ms'));
+  if (state.theme === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', state.theme);
+  renderTables(conflict); renderKnobTable(); renderIcons(); renderDag(); renderSpark(); renderDemos(); renderPresets();
+  document.getElementById('aiText').textContent = aiText(conflict);
+  document.getElementById('rad').value = Math.round(state.r * 100);
+  document.getElementById('radOut').textContent = Math.round(state.r * 100);
+  document.getElementById('pc').value = state.hex;
+  document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state.hex.toLowerCase())));
+  document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state.mode)));
+  document.querySelectorAll('#theme button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === state.theme)));
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+const presets = document.getElementById('presets');
+PRESET_COLORS.forEach(c => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.dataset.v = c.v; b.title = c.n; b.setAttribute('aria-label', `主色：${c.n}`); b.style.background = c.v;
+  b.addEventListener('click', () => { state.hex = c.v; render(); });
+  presets.appendChild(b);
+});
+let replayT = null;
+document.getElementById('rad').addEventListener('input', e => { state.r = e.target.value / 100; render(); clearTimeout(replayT); replayT = setTimeout(playAll, 250); });
+document.getElementById('pc').addEventListener('input', e => { state.hex = e.target.value.toLowerCase(); render(); });
+document.querySelectorAll('#mode button').forEach(b => b.addEventListener('click', () => { state.mode = b.dataset.v; render(); }));
+document.querySelectorAll('#theme button').forEach(b => b.addEventListener('click', () => { state.theme = b.dataset.v; render(); }));
+document.querySelectorAll('[data-replay]').forEach(b => b.addEventListener('click', () => ({ draw: playDraw, flow: playFlow, breath: playBreath })[b.dataset.replay]()));
+document.querySelectorAll('#segDemo button').forEach(b => b.addEventListener('click', () => document.querySelectorAll('#segDemo button').forEach(x => x.setAttribute('aria-pressed', String(x === b)))));
+document.querySelectorAll('#tabsDemo span').forEach(s => s.addEventListener('click', () => document.querySelectorAll('#tabsDemo span').forEach(x => x.classList.toggle('on', x === s))));
+document.getElementById('copyAi').addEventListener('click', e => {
+  const btn = e.currentTarget, text = document.getElementById('aiText').textContent;
+  const done = () => { btn.textContent = '已复制'; setTimeout(() => { btn.textContent = '复制'; }, 1400); };
+  const fallback = () => { const rg = document.createRange(); rg.selectNodeContents(document.getElementById('aiText')); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+});
+
+/* 目录高亮 */
+const tocLinks = [...document.querySelectorAll('#toc a')];
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) tocLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('section.sec').forEach(s => io.observe(s));
+}
+
+render();
+playAll();
+</script>
+</body>
+</html>
