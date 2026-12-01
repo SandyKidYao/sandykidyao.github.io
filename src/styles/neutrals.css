@@ -1,0 +1,33 @@
+/* 站点级中性色覆盖：黑白灰不带色偏。
+   SKVL-1 kit 0.1.0 的固定灰阶（vl.js 里的 GRAY）带一点青色偏向，#f4f5f5 这类底色在不少屏幕上看起来发绿。
+   这里按 OKLCH 保持每个值的明度、把彩度归零，变量名与 src/skvl/tokens.css 一致，选择器结构也一致，
+   在 tokens.css 之后、global.css 之前引入（见 BaseHead.astro）。
+   等 playground kit 的 GRAY 改成纯灰并重新 npm run skvl:sync 之后，删掉这个文件即可。 */
+:root {
+  --vl-bg: #f5f5f5;
+  --vl-surface: #ffffff;
+  --vl-fg: #171717;
+  --vl-muted: #6e6e6e;
+  --vl-line: #d0d0d0;
+  --vl-line-soft: #e7e7e7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --vl-bg: #121212;
+    --vl-surface: #1b1b1b;
+    --vl-fg: #ebebeb;
+    --vl-muted: #9a9a9a;
+    --vl-line: #3d3d3d;
+    --vl-line-soft: #272727;
+  }
+}
+
+:root[data-theme="dark"] {
+  --vl-bg: #121212;
+  --vl-surface: #1b1b1b;
+  --vl-fg: #ebebeb;
+  --vl-muted: #9a9a9a;
+  --vl-line: #3d3d3d;
+  --vl-line-soft: #272727;
+}

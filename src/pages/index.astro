@@ -18,11 +18,11 @@ const posts = allPosts.slice(0,4);
     <Header />
     <main class="container home-main" id="main">
       <section aria-labelledby="writing-heading">
-        <div class="section-heading"><div class="section-title"><h1 id="writing-heading">最近的文章</h1><span class="section-count">共 {allPosts.length} 篇</span></div><a class="more-link" href="/blog/">全部文章<Icon name="arrow" size={16} /></a></div>
+        <div class="section-heading"><div class="section-title"><h1 id="writing-heading"><span class="section-no" aria-hidden="true">01</span>最近的文章</h1><span class="section-count">共 {allPosts.length} 篇</span></div><a class="more-link" href="/blog/">全部文章<Icon name="arrow" size={16} /></a></div>
         {posts.length ? <div class="blog-grid">{posts.map((post, i) => <ContentCard post={post} eager={i < 2} latest={i === 0} />)}</div> : <p class="empty-state">还没有文章，下一篇想法正在路上。</p>}
       </section>
       <section class="projects-section" id="projects" aria-labelledby="projects-heading">
-        <div class="section-heading"><div class="section-title"><h2 id="projects-heading">项目</h2><span class="section-count">共 {projects.length} 个</span></div><a class="more-link" href="/projects/">全部项目<Icon name="arrow" size={16} /></a></div>
+        <div class="section-heading"><div class="section-title"><h2 id="projects-heading"><span class="section-no" aria-hidden="true">02</span>项目</h2><span class="section-count">共 {projects.length} 个</span></div><a class="more-link" href="/projects/">全部项目<Icon name="arrow" size={16} /></a></div>
         <div class="project-grid">{projects.slice(0, 4).map(project => <ProjectCard project={project} />)}</div>
       </section>
     </main>

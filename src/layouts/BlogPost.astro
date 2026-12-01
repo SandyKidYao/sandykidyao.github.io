@@ -6,8 +6,10 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Icon from '../components/Icon.astro';
 import Cover from '../components/Cover.astro';
-type Props = CollectionEntry<'blog'>['data'];
-const { title, description, pubDate, updatedDate, heroImage, cover, tags = [] } = Astro.props;
+import PostToc from '../components/PostToc.astro';
+import type { MarkdownHeading } from 'astro';
+type Props = CollectionEntry<'blog'>['data'] & { headings?: MarkdownHeading[] };
+const { title, description, pubDate, updatedDate, heroImage, cover, tags = [], headings = [] } = Astro.props;
 const artwork = cover ?? { src: heroImage?.src ?? '/covers/default.svg', alt: title };
 ---
 <!doctype html>
@@ -16,8 +18,8 @@ const artwork = cover ?? { src: heroImage?.src ?? '/covers/default.svg', alt: ti
   <body>
     <Header />
     <main id="main">
-      <article>
-        <header class="post-head wrap">
+      <article class="post-layout">
+        <header class="post-head wrap" id="post-top">
           <p class="card-meta"><FormattedDate date={pubDate} format="iso" />{tags.map(tag => <a class="post-tag-link" href={`/blog/?tag=${encodeURIComponent(tag)}`}>{tag}</a>)}</p>
           <h1>{title}</h1>
           {description && <p class="post-description">{description}</p>}
@@ -25,6 +27,7 @@ const artwork = cover ?? { src: heroImage?.src ?? '/covers/default.svg', alt: ti
         </header>
         <figure class="post-cover wrap"><div class="cover-frame"><Cover src={artwork.src} alt={artwork.alt} eager /></div></figure>
         <div class="prose wrap"><slot /></div>
+        <PostToc headings={headings} />
         <footer class="post-bottom wrap"><a href="/blog/"><Icon name="arrow" size={16} />返回全部文章</a></footer>
       </article>
     </main>

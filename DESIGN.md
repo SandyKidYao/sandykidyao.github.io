@@ -2,12 +2,12 @@
 name: "SandyKid"
 description: "SKVL-1: gray lines with one colored point, for writing and independent software projects."
 colors:
-  bg: "#f4f5f5"
+  bg: "#f5f5f5"
   surface: "#ffffff"
-  fg: "#161718"
-  muted: "#6a6f73"
-  line: "#cdd1d3"
-  line-soft: "#e5e8e9"
+  fg: "#171717"
+  muted: "#6e6e6e"
+  line: "#d0d0d0"
+  line-soft: "#e7e7e7"
   accent: "#3659b5"
   accent-ink: "#3659b5"
   second: "#bc671c"
@@ -16,12 +16,12 @@ colors:
   third-ink: "#6c7600"
   danger: "#d7372b"
   danger-ink: "#b8291f"
-  dark-bg: "#111213"
-  dark-surface: "#191b1c"
-  dark-fg: "#e9ebec"
-  dark-muted: "#959b9f"
-  dark-line: "#3a3e41"
-  dark-line-soft: "#25282a"
+  dark-bg: "#121212"
+  dark-surface: "#1b1b1b"
+  dark-fg: "#ebebeb"
+  dark-muted: "#9a9a9a"
+  dark-line: "#3d3d3d"
+  dark-line-soft: "#272727"
   dark-accent: "#658dee"
   dark-accent-ink: "#95b6ff"
   dark-second: "#d07934"
@@ -200,7 +200,7 @@ The frontmatter records the generated tokens. In code every color is a `--vl-*` 
 
 ### Neutral
 
-- **Bg / surface**: page ground and raised surfaces (project cards, cover grounds, code blocks), with a slight cool bias. Dark values are tuned separately, not inverted.
+- **Bg / surface**: page ground and raised surfaces (project cards, cover grounds, code blocks). Pure gray, no hue: the kit's fixed grays carry a slight cyan bias that read as pale green, so `src/styles/neutrals.css` overrides the six neutral `--vl-*` values with chroma-free grays of the same OKLCH lightness (loaded after `tokens.css`). Delete that file once the kit's `GRAY` is neutral and re-synced. Dark values are tuned separately, not inverted.
 - **Fg / muted**: primary text and lines; secondary text, dates and supporting lines.
 - **Line / line-soft**: control borders and card frames; separators, table rules and cover frames.
 - Selection uses the accent at 22% over the page.
@@ -231,7 +231,8 @@ Weights are 400 and 500 only. Chinese and Latin are separated by a space. Digits
 ## Layout
 
 - Content max width 1120px (`--vl-content-max`); article measure 680px (`--vl-prose-max`); gutters `clamp(16px, 4vw, 48px)`.
-- Homepage: no introductory hero text, at most four articles then at most four projects, each section with a total count and an arrow link to the full archive. Blog above projects, separated by a full-width soft rule.
+- Homepage: no introductory hero text, at most four articles then at most four projects, each section with a mono section number (`01`, `02`, as in the spec page), a total count and an arrow link to the full archive. Blog above projects, separated by a full-width soft rule.
+- Article page: at 1200px and wider the whole article (head, cover, prose) sits in the middle column of a three-column grid and the table of contents floats (sticky) in the right column from the top of the article; narrower screens get a 44px button at the bottom right that opens the same contents as a popover.
 - Article cards: four columns on the homepage, three on the archive, two up to 1000px, one up to 600px. Projects: two columns, one up to 680px.
 - Header: 80px (64px with wrapping on mobile) with wordmark, navigation and theme button; the GitHub shortcut hides on mobile. Coarse pointers get 44px targets.
 - Tables scroll horizontally inside labelled focusable regions; code blocks scroll; nothing forces the page wider than the viewport.
@@ -273,6 +274,10 @@ A text tab row on a soft baseline: mono label, unboxed buttons, mono counts. The
 ### Reading surface
 
 Ink links with accent underlines, tonal inline code, bordered code blocks, line-ruled blockquotes, quiet table headers with a stronger bottom rule.
+
+### Article contents (`PostToc.astro`)
+
+Built from the post's `h2`/`h3` headings, shown when there are at least two. A mono head row (“目录” and the reading percentage), then the list: numbers already in the heading text (“2.1.”) move into a mono column. Each `h2` has an 8px mark on a vertical rail using the SKVL-1 state shapes: read sections ink solid, the current section accent solid with an outer ring (the one accent point; while reading an `h3` it stays on its `h2`), unread sections dashed hollow. The rail is solid muted where already read and dashed ahead. `h3` rows are indented, caption size, without marks. The current link gets ink text and `aria-current="location"`; a “回到顶部” link closes the panel. Links close the mobile popover; the list scrolls itself (never the page) to keep the current item visible.
 
 ### Icons and covers
 

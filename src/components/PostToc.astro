@@ -1,0 +1,105 @@
+---
+/* 文章目录：宽屏时悬浮在正文右侧，窄屏时收进右下角的按钮里（同一份 nav，用 popover 弹出）。
+   读进度用 SKVL-1 的状态形状表示：读过=墨色实心，当前=主色实心加外环，未读=虚线空心；
+   轨道读过的部分是实线，没读到的部分是虚线（实线表示已存在，虚线表示还没发生）。 */
+import type { MarkdownHeading } from 'astro';
+import Icon from './Icon.astro';
+interface Props { headings: MarkdownHeading[] }
+const items = Astro.props.headings
+  .filter(h => h.depth === 2 || h.depth === 3)
+  .map(h => {
+    // 标题里自带的“1.” “2.1.” 编号拆出来，用等宽字放在前面（与规范页目录一致）
+    const m = h.text.match(/^(\d+(?:\.\d+)*)\.?\s+(.+)$/);
+    return { slug: h.slug, depth: h.depth, no: m?.[1] ?? '', text: m?.[2] ?? h.text };
+  });
+---
+{items.length >= 2 && (
+  <>
+    <nav class="post-toc" id="post-toc" aria-label="文章目录" popover>
+      <p class="toc-head"><span>目录</span><span class="toc-progress tnum" aria-hidden="true">0%</span></p>
+      <ol class="toc-list">
+        {items.map(item => (
+          <li class:list={['toc-item', `toc-d${item.depth}`]} data-state="todo">
+            <a href={`#${item.slug}`}>
+              {item.depth === 2 && <i class="toc-mark" aria-hidden="true" />}
+              <span class="toc-no tnum" aria-hidden="true">{item.no}</span>
+              <span class="toc-text">{item.text}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <a class="toc-top" href="#post-top"><Icon name="arrow" size={14} />回到顶部</a>
+    </nav>
+    <button class="toc-toggle" type="button" popovertarget="post-toc" aria-label="打开文章目录" title="文章目录" hidden>
+      <Icon name="records" />
+    </button>
+  </>
+)}
+<script>
+  const nav = document.querySelector<HTMLElement>('#post-toc');
+  const toggle = document.querySelector<HTMLButtonElement>('.toc-toggle');
+  const prose = document.querySelector<HTMLElement>('.prose');
+  const head = document.querySelector<HTMLElement>('.post-head');
+  if (nav && prose) {
+    const items = [...nav.querySelectorAll<HTMLLIElement>('.toc-item')];
+    const links = items.map(li => li.querySelector('a')!);
+    const targets = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+    const progress = nav.querySelector<HTMLElement>('.toc-progress');
+    const list = nav.querySelector<HTMLElement>('.toc-list');
+    const canPop = typeof HTMLElement.prototype.togglePopover === 'function';
+    const wide = window.matchMedia('(min-width: 1200px)');
+    let current = -2;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const line = Math.min(window.innerHeight * 0.25, 160);
+      let active = -1;
+      targets.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= line) active = i; });
+      // 读到页底时，最后一节即使够不到判定线也算当前
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = targets.length - 1;
+
+      const rect = prose.getBoundingClientRect();
+      const span = rect.height - window.innerHeight * 0.6;
+      const ratio = Math.min(1, Math.max(0, (window.innerHeight * 0.4 - rect.top) / (span > 0 ? span : 1)));
+      if (progress) progress.textContent = `${Math.round(ratio * 100)}%`;
+
+      if (toggle && canPop && !wide.matches) toggle.dataset.visible = String((head?.getBoundingClientRect().bottom ?? 0) < 0);
+
+      if (active === current) return;
+      current = active;
+      // 主色点只落在一处：读到小节（h3）时，点留在它所属的那一节（h2）上
+      let section = -1;
+      items.forEach((li, i) => { if (i <= active && li.classList.contains('toc-d2')) section = i; });
+      items.forEach((li, i) => {
+        const pivot = li.classList.contains('toc-d2') ? section : active;
+        li.dataset.state = i < pivot ? 'done' : i === pivot ? 'current' : 'todo';
+        li.toggleAttribute('data-passed', i < active);
+        if (i === active) links[i].setAttribute('aria-current', 'location'); else links[i].removeAttribute('aria-current');
+      });
+      // 目录比视口高时，让当前项留在目录的可见范围里（只滚目录自己，不动页面）
+      const li = items[active];
+      if (li && list && list.scrollHeight > list.clientHeight) {
+        const top = li.offsetTop - list.offsetTop;
+        if (top < list.scrollTop || top + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top - list.clientHeight / 3;
+      }
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+
+    if (toggle && canPop) {
+      toggle.hidden = false;
+      nav.addEventListener('toggle', event => {
+        const open = (event as ToggleEvent).newState === 'open';
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? '关闭文章目录' : '打开文章目录');
+      });
+      nav.addEventListener('click', event => {
+        if (event.target instanceof Element && event.target.closest('a') && nav.matches(':popover-open')) nav.hidePopover();
+      });
+      wide.addEventListener('change', () => { if (wide.matches && nav.matches(':popover-open')) nav.hidePopover(); schedule(); });
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  }
+</script>
